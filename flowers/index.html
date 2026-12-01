@@ -89,6 +89,21 @@ section{position:relative}
 .again{margin-top:22px;font-size:13px;color:#8d7f6c;border-bottom:1px solid #4a3c31;opacity:0;transition:opacity 1s}
 .open.done .again{opacity:1}
 
+/* opener v4 */
+.open{display:block;height:auto;min-height:900px;max-height:none;padding:34px 46px 24px;grid-template-columns:none}
+.open:before,.open:after{display:none}
+.ohead{position:relative;z-index:2;display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:end}
+.ohead h1{font-weight:500;font-size:54px;white-space:nowrap;line-height:1;letter-spacing:-.015em;margin:12px 0 10px;color:#fff}
+.ohead .sub{font-size:20px;color:#d8cdb9}
+.ohead .sc{color:#b5a790}
+.open .route{margin:0}
+.open .stagewrap{position:relative;z-index:2;margin-top:8px}
+.rig{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.big1{font-weight:500;font-size:32px;line-height:1.2;letter-spacing:-.01em;max-width:760px;margin-top:22px}
+.stem{background:var(--ivory);padding:26px 0 22px;text-align:center}
+.stem svg{width:360px;max-width:80%}
+.stem .sd{transition:stroke-dashoffset 3s ease}
+.smallbq{margin:0 auto 10px;width:110px}
 /* prologue */
 .pro{padding:86px 0 56px;background:linear-gradient(var(--ivory),var(--paper))}
 .pro h2{font-weight:500;font-size:44px;line-height:1.14;letter-spacing:-.012em;max-width:760px}
@@ -115,7 +130,7 @@ section{position:relative}
 .stagewrap{display:grid;grid-template-columns:1fr 250px;gap:22px;margin-top:26px;align-items:center}
 .stage{position:relative;height:480px;overflow:hidden;cursor:grab;user-select:none;touch-action:pan-y}
 .stage:active{cursor:grabbing}
-.spot{position:absolute;top:-30px;width:180px;height:520px;background:linear-gradient(rgba(255,240,215,.12),rgba(255,240,215,0) 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
+.spot-old{position:absolute;top:-30px;width:180px;height:520px;background:linear-gradient(rgba(255,240,215,.12),rgba(255,240,215,0) 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
 .stage svg.plat{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .hero{position:absolute;width:210px;height:272px;left:50%;margin-left:-105px;z-index:100;pointer-events:none}
 .hero .in{position:absolute;inset:0;border-radius:105px 105px 4px 4px;overflow:hidden;background:#0b0806;border:6px solid #1b130f;box-shadow:0 0 0 1px rgba(210,180,126,.75),0 30px 40px -18px rgba(0,0,0,.9)}
@@ -170,7 +185,7 @@ section{position:relative}
 .cal .chart .ann{fill:var(--oxblood)}
 .legend{display:flex;gap:18px;font-size:14px;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
-.quote{margin-top:38px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;border-top:1px solid var(--line);padding-top:24px}
+.quote{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
 .quote b{font-weight:500;font-size:62px;line-height:.9;color:var(--oxblood)}
 .quote p{font-size:18px;max-width:540px;color:#2e2620}
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;margin-top:32px;align-items:start}
@@ -189,7 +204,7 @@ section{position:relative}
 .facts span{display:block;margin-top:6px;font-size:15px;color:#c2b59f;line-height:1.4}
 .ivory2{background:var(--paper)}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
-.big div{border-top:1.5px solid var(--ink);padding-top:12px}
+.big div{padding-top:6px}
 .big b{display:block;font-weight:500;font-size:58px;line-height:1}
 .big span{display:block;font-size:16.5px;color:#3d332b;margin-top:8px;max-width:320px}
 
@@ -241,17 +256,17 @@ section{position:relative}
   <hr>
   <div class="reels" id="reels">
     <a href="#top"><i>·</i>17 frames</a>
-    <a href="#give"><i>I</i>Those who give</a>
+    <a href="#give"><i>I</i>For those who give</a>
+    <a href="#receive"><i>II</i>For those who receive</a>
+    <a href="#grow"><i>III</i>For those who grow it</a>
+    <a href="#hate"><i>IV</i>For those who hate it</a>
     <a href="#bank"><i>·</i>Don't break the bank</a>
-    <a href="#receive"><i>II</i>Those who receive</a>
-    <a href="#grow"><i>III</i>Those who grow it</a>
-    <a href="#hate"><i>IV</i>Those who hate it</a>
     <a href="#credits"><i>·</i>Credits</a>
   </div>
   <hr>
-  <div class="f"><span class="sc">The flower</span><div class="chips" id="fFlower"></div></div>
+  <div class="f"><span class="sc">Flower type</span><div class="chips" id="fFlower"></div></div>
   <div class="f"><span class="sc">Grown in</span><div class="chips" id="fCountry"></div></div>
-  <div class="f"><span class="sc">The years</span><div class="yrs"><select id="y0" aria-label="From year"></select><span>to</span><select id="y1" aria-label="To year"></select></div></div>
+  <div class="f"><span class="sc">Years</span><div class="yrs"><select id="y0" aria-label="From year"></select><span>to</span><select id="y1" aria-label="To year"></select></div></div>
   <div class="now" aria-live="polite"><span class="sc" id="nowLbl">All flowers</span><b id="nowVal">$2.73B</b><small id="nowTxt"></small></div>
   <div class="src">Trade data: <a href="https://comtrade.un.org/" target="_blank" rel="noopener">UN Comtrade</a>, US imports of cut flowers (HS 0603), 2010–2025. Florist prices: <a href="https://www.flowershopnetwork.com/florists/USA/GA/Atlanta" target="_blank" rel="noopener">Flower Shop Network</a>.</div>
 </aside>
@@ -259,26 +274,29 @@ section{position:relative}
 <main>
   <section class="open" id="top">
     <div class="leak"></div>
-    <div class="gate weave" aria-hidden="true"><div class="pic" id="gatePic"></div><div class="flick" id="flick"></div><span class="cnt sc" id="gateCnt">01 / 17</span><span class="dt" id="gateDt"></span></div>
-    <div class="tb">
-      <p class="sc">Amy U presents</p>
-      <h1 class="late">The Long Way Home</h1>
-      <p class="late">17 frames of flowers and their journey to me.</p>
-      <div class="route"><svg viewBox="0 0 400 60" aria-hidden="true">
-        <path d="M8 30 C120 4 260 4 392 30" stroke="#5a4a3c" stroke-width="1" stroke-dasharray="2 5" fill="none"/>
-        <path id="routeLit" d="M8 30 C120 4 260 4 392 30" stroke="#d2b47e" stroke-width="1.5" fill="none" stroke-dasharray="420" stroke-dashoffset="420"/>
-        <circle cx="8" cy="30" r="3.5" fill="#d2b47e"/><circle cx="200" cy="10.5" r="3.5" fill="#d2b47e"/><circle cx="392" cy="30" r="3.5" fill="#d2b47e"/>
-        <circle id="routeDot" cx="8" cy="30" r="5" fill="#fff"/>
-        <text x="2" y="54">Colombia · Ecuador</text><text x="200" y="-4" text-anchor="middle">Miami</text><text x="398" y="54" text-anchor="end">me</text>
+    <div class="ohead">
+      <div class="tb"><p class="sc">Amy U presents</p><h1>The Long Way Home</h1><p class="sub">17 frames of flowers and their journey to me.</p></div>
+      <div class="route"><svg viewBox="0 0 400 76" aria-hidden="true">
+        <path d="M10 52 C120 10 280 10 390 52" stroke="#5a4a3c" stroke-width="1" stroke-dasharray="2 5" fill="none"/>
+        <path id="routeLit" d="M10 52 C120 10 280 10 390 52" stroke="#d2b47e" stroke-width="1.5" fill="none"/>
+        <circle cx="10" cy="52" r="3.5" fill="#d2b47e"/><circle cx="200" cy="20.5" r="3.5" fill="#d2b47e"/><circle cx="390" cy="52" r="3.5" fill="#d2b47e"/>
+        <g id="plane"><path d="M-9 0 L9 0 M2 0 L-4 -8 L-1 -8 L6 0 L-1 8 L-4 8 Z M-9 0 L-11 -4 L-8 -4 L-5 0 L-8 4 L-11 4 Z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <text x="4" y="72">Colombia · Ecuador</text><text x="200" y="8" text-anchor="middle">Miami</text><text x="396" y="72" text-anchor="end">me</text>
       </svg></div>
-      <button class="again" id="again">Run the 17 frames again</button>
+    </div>
+    <div class="stagewrap">
+      <div class="stage" id="stage" tabindex="0" aria-label="Turntable of 17 bouquet photographs. Drag or use arrow keys to turn.">
+        <svg class="rig" id="rig" aria-hidden="true"></svg>
+        <svg class="plat" id="plat"></svg><div class="hero" id="hero"><div class="in" id="heroIn"></div></div>
+      </div>
+      <div class="card" id="card"></div>
     </div>
   </section>
-
-  <section class="pro" id="prologue">
+  <section class="pro" id="give">
     <div class="wrap">
-      <h2 class="reveal">Nearly 4 in 5 flowers sold in America are grown in another country, and some of them found their way to me.</h2>
-      <p class="lede reveal d1">In 2025 the United States imported <b id="pTotal">$2.73 billion</b> of cut flowers, <span id="pGrowth">2.6 times</span> the 2010 figure. Six of every ten dollars went to Colombia.</p>
+      <h2 class="ded reveal">For those who give, <em>to be celebrated.</em></h2>
+      <p class="big1 reveal d1">Nearly 4 in 5 flowers sold in America are grown in another country, and some of them found their way to me.</p>
+      <p class="lede reveal d1">In 2025 the United States imported <b id="pTotal">$2.73 billion</b> of cut flowers, <span id="pGrowth">2.6 times</span> the 2010 figure. 6 out of $10 goes to Colombia.</p>
       <div class="scene reveal d2"><svg id="couple" viewBox="0 0 600 440" role="img" aria-label="A drawing of a man handing a bouquet to a smiling woman, hearts rising between them" fill="none" stroke="#2b221c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <defs>
   <filter id="boil"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
@@ -414,46 +432,17 @@ section{position:relative}
       <p class="namo reveal d3">from namo, with love</p>
     </div>
   </section>
-
-  <section class="reel dark" id="give">
+<div class="stem reveal" aria-hidden="true"><svg viewBox="0 0 420 40" fill="none" stroke-linecap="round"><path class="sd" d="M10 26 C90 14 170 34 250 22 C310 13 360 18 392 20" stroke="#24392f" stroke-width="1.3"/><path class="sd" d="M120 22 C128 10 142 8 150 12 C142 20 130 24 120 22 Z M200 26 C210 36 224 38 232 34 C224 26 210 24 200 26 Z M300 18 C306 6 320 4 326 8 C320 16 308 20 300 18 Z" stroke="#24392f" stroke-width="1.1" fill="#24392f" fill-opacity=".12"/><path class="sd" d="M392 20 C390 10 400 4 406 10 C414 8 416 20 408 24 C402 30 392 28 392 20 Z M398 16 C400 12 404 14 402 18" stroke="#74202c" stroke-width="1.2" fill="#b3384a" fill-opacity=".25"/></svg></div><section class="reel" id="receive">
     <div class="wrap">
-      <div class="rh reveal"><span class="num">REEL I</span><span class="rule"></span></div>
-      <h2 class="ded reveal">Those who give, <em>to be celebrated.</em></h2>
-      <div class="stagewrap reveal d1">
-        <div class="stage" id="stage" tabindex="0" aria-label="Turntable of 17 bouquet photographs. Drag or use arrow keys to turn.">
-          <div class="spot" style="left:6%"></div><div class="spot" style="left:38%"></div><div class="spot" style="left:70%"></div>
-          <svg class="plat" id="plat"></svg><div class="hero" id="hero"><div class="in" id="heroIn"></div></div>
-        </div>
-        <div class="card" id="card"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bank" id="bank">
-    <div class="wrap">
-      <div class="rh reveal"><span class="num">FOR THE GIVERS</span><span class="rule"></span></div>
-      <h2 class="reveal">Don't break the bank.</h2>
-      <p class="copy reveal d1">Trader Joe's first, then 20 small Atlanta florists, cheapest first. Prices are each shop's posted minimum, before delivery.</p>
-      <div class="sorts reveal d1"><button class="on" data-k="fresh">Cheapest bouquet</button><button data-k="roses">Cheapest dozen roses</button></div>
-      <div class="shops reveal d2" id="shops"></div>
-      <p class="fine reveal d2">Minimum prices as posted on Flower Shop Network on December 1, 2026. Prices rise around holidays and exclude delivery. Trader Joe's bouquet price is from its website on the same day; its dozen-roses price is from February 2026. It is a national chain, kept as the price to beat.</p>
-    </div>
-  </section>
-
-  <section class="reel" id="receive">
-    <div class="wrap">
-      <div class="rh reveal"><span class="num">REEL II</span><span class="rule"></span></div>
-      <h2 class="ded reveal">Those who receive, <em>to be loved.</em></h2>
+      <h2 class="ded reveal">For those who receive, <em>to be loved.</em></h2>
       <p class="copy reveal d1" id="calCopy"></p>
       <div class="cal reveal d2"><svg class="chart" id="calChart" viewBox="0 0 780 260"></svg><div class="legend" id="calLegend"></div></div>
+      <div class="quote reveal d3"><b>$250M</b><p>spent each year on poinsettias, America's number-one potted plant, almost all in the six weeks before Christmas. Most are grown in the US and sold in pots, so December looks ordinary in the cut-flower imports above.</p></div>
       <div class="quote reveal d3"><b>990M</b><p>stems of cut flowers US Customs and Border Protection expected to inspect at Miami International Airport in the weeks before Valentine's Day 2026. About 90% of Valentine's flowers sold in the US come through Miami.</p></div>
     </div>
-  </section>
-
-  <section class="reel dark" id="grow">
+  </section><div class="stem reveal" aria-hidden="true"><svg viewBox="0 0 420 40" fill="none" stroke-linecap="round"><path class="sd" d="M10 26 C90 14 170 34 250 22 C310 13 360 18 392 20" stroke="#24392f" stroke-width="1.3"/><path class="sd" d="M120 22 C128 10 142 8 150 12 C142 20 130 24 120 22 Z M200 26 C210 36 224 38 232 34 C224 26 210 24 200 26 Z M300 18 C306 6 320 4 326 8 C320 16 308 20 300 18 Z" stroke="#24392f" stroke-width="1.1" fill="#24392f" fill-opacity=".12"/><path class="sd" d="M392 20 C390 10 400 4 406 10 C414 8 416 20 408 24 C402 30 392 28 392 20 Z M398 16 C400 12 404 14 402 18" stroke="#74202c" stroke-width="1.2" fill="#b3384a" fill-opacity=".25"/></svg></div><section class="reel dark" id="grow">
     <div class="wrap">
-      <div class="rh reveal"><span class="num">REEL III</span><span class="rule"></span></div>
-      <h2 class="ded reveal">Those who grow it, <em>to be proud.</em></h2>
+      <h2 class="ded reveal">For those who grow it, <em>to be proud.</em></h2>
       <p class="copy reveal d1" id="growCopy"></p>
       <div class="two">
         <div class="reveal d2"><svg class="chart" id="area" viewBox="0 0 470 300"></svg></div>
@@ -465,12 +454,9 @@ section{position:relative}
         <div><b>11,173</b><span>hectares in Colombia growing flowers for export</span></div>
       </div>
     </div>
-  </section>
-
-  <section class="reel ivory2" id="hate">
+  </section><div class="stem reveal" aria-hidden="true"><svg viewBox="0 0 420 40" fill="none" stroke-linecap="round"><path class="sd" d="M10 26 C90 14 170 34 250 22 C310 13 360 18 392 20" stroke="#24392f" stroke-width="1.3"/><path class="sd" d="M120 22 C128 10 142 8 150 12 C142 20 130 24 120 22 Z M200 26 C210 36 224 38 232 34 C224 26 210 24 200 26 Z M300 18 C306 6 320 4 326 8 C320 16 308 20 300 18 Z" stroke="#24392f" stroke-width="1.1" fill="#24392f" fill-opacity=".12"/><path class="sd" d="M392 20 C390 10 400 4 406 10 C414 8 416 20 408 24 C402 30 392 28 392 20 Z M398 16 C400 12 404 14 402 18" stroke="#74202c" stroke-width="1.2" fill="#b3384a" fill-opacity=".25"/></svg></div><section class="reel ivory2" id="hate">
     <div class="wrap">
-      <div class="rh reveal"><span class="num">REEL IV</span><span class="rule"></span></div>
-      <h2 class="ded reveal">Those who hate it, <em>to be humble.</em></h2>
+      <h2 class="ded reveal">For those who hate it, <em>to be humble.</em></h2>
       <div class="big">
         <div class="reveal d1"><b id="b1">$2.73B</b><span>spent by America on imported cut flowers in 2025.</span></div>
         <div class="reveal d2"><b>$1.25B</b><span>of that on roses alone, close to half.</span></div>
@@ -478,9 +464,27 @@ section{position:relative}
         <div class="reveal d4"><b>2×</b><span>the usual number of flower flights Avianca Cargo runs into Miami before Valentine's Day.</span></div>
       </div>
     </div>
+  </section><div class="stem reveal" aria-hidden="true"><svg viewBox="0 0 420 40" fill="none" stroke-linecap="round"><path class="sd" d="M10 26 C90 14 170 34 250 22 C310 13 360 18 392 20" stroke="#24392f" stroke-width="1.3"/><path class="sd" d="M120 22 C128 10 142 8 150 12 C142 20 130 24 120 22 Z M200 26 C210 36 224 38 232 34 C224 26 210 24 200 26 Z M300 18 C306 6 320 4 326 8 C320 16 308 20 300 18 Z" stroke="#24392f" stroke-width="1.1" fill="#24392f" fill-opacity=".12"/><path class="sd" d="M392 20 C390 10 400 4 406 10 C414 8 416 20 408 24 C402 30 392 28 392 20 Z M398 16 C400 12 404 14 402 18" stroke="#74202c" stroke-width="1.2" fill="#b3384a" fill-opacity=".25"/></svg></div>  <section class="bank" id="bank">
+    <div class="wrap">
+      <h2 class="ded reveal">For those who give, <em>don't break the bank.</em></h2>
+      <p class="copy reveal d1">20 small Atlanta florists, including Trader Joe's and their posted minimum prices before delivery.</p>
+      <div class="sorts reveal d1"><button class="on" data-k="fresh">Cheapest bouquet</button><button data-k="roses">Cheapest dozen roses</button></div>
+      <div class="shops reveal d2" id="shops"></div>
+      <p class="fine reveal d2">Florist prices as posted on Flower Shop Network, December 1, 2026; they rise around holidays. Trader Joe's: its website on the same day, and February 2026 for roses.</p>
+    </div>
   </section>
 
   <section class="credits" id="credits">
+    <div class="smallbq reveal"><svg viewBox="0 0 120 130" width="110" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M44 124 L60 58 L78 124 Z" stroke="#d2b47e" stroke-width="1.3" fill="#d2b47e" fill-opacity=".08"/>
+<path d="M52 92 C60 98 68 98 74 92" stroke="#d2b47e" stroke-width="1.1"/>
+<path d="M58 60 C50 40 40 34 30 36 M62 60 C64 40 72 30 84 30 M60 60 C58 46 60 34 62 24" stroke="#7d8f66" stroke-width="1.2"/>
+<path d="M30 36 m-10 0 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 M30 36 C27 31 33 29 34 34" stroke="#c9a19c" stroke-width="1.3" fill="#8a2a38" fill-opacity=".35"/>
+<path d="M84 30 m-10 0 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 M84 30 C81 25 87 23 88 28" stroke="#c9a19c" stroke-width="1.3" fill="#8a2a38" fill-opacity=".35"/>
+<path d="M62 24 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M62 24 C59 20 65 18 66 22" stroke="#e8c9c0" stroke-width="1.3" fill="#c9a19c" fill-opacity=".3"/>
+<path d="M44 56 C36 52 32 46 34 40 C42 42 46 48 44 56 Z M76 54 C86 52 92 46 92 40 C84 40 78 46 76 54 Z" stroke="#7d8f66" stroke-width="1.1" fill="#7d8f66" fill-opacity=".2"/>
+<circle cx="46" cy="18" r="1.8" fill="#efe6d6"/><circle cx="76" cy="12" r="1.8" fill="#efe6d6"/><circle cx="98" cy="44" r="1.6" fill="#efe6d6"/><circle cx="18" cy="52" r="1.6" fill="#efe6d6"/>
+</svg></div>
     <p class="end">Fin.</p>
     <dl>
       <dt>Written, photographed &amp; built by</dt><dd>Amy U</dd>
@@ -490,6 +494,7 @@ section{position:relative}
       <dt>Trader Joe's</dt><dd><a href="https://www.traderjoes.com/home/products/category/flowers-plants-203" target="_blank" rel="noopener">traderjoes.com</a> ($4.99 bunches, December 1, 2026) · <a href="https://thekrazycouponlady.com/tips/money/valentines-day-flowers" target="_blank" rel="noopener">The Krazy Coupon Lady</a> ($10.99 dozen roses, February 2026)</dd>
       <dt>Colombia</dt><dd><a href="https://www.floraldaily.com/article/9820075/why-every-day-is-women-s-day-in-colombian-floriculture" target="_blank" rel="noopener">Asocolflores via FloralDaily</a> (jobs, women) · <a href="https://www.floraldaily.com/article/9836019/colombian-floriculture-how-mother-s-day-exports-create-social-impact-in-rural-communities/" target="_blank" rel="noopener">FloralDaily</a> (hectares)</dd>
       <dt>Miami</dt><dd>US Customs and Border Protection via <a href="https://www.cbsnews.com/miami/news/valentines-day-flower-imports-at-miami-airport" target="_blank" rel="noopener">CBS News</a> and the <a href="https://www.yahoo.com/news/articles/valentine-flower-imports-increase-miami-194252333.html" target="_blank" rel="noopener">Associated Press</a>, February 2026</dd>
+      <dt>Christmas</dt><dd><a href="https://www.usda.gov/node/19409" target="_blank" rel="noopener">USDA</a> (poinsettia sales) · <a href="https://ers.usda.gov/data-products/charts-of-note/105273" target="_blank" rel="noopener">USDA Economic Research Service</a> (grown in the US)</dd>
       <dt>Imported share</dt><dd><a href="https://farmdocdaily.illinois.edu/2025/02/valentines-day-and-the-gains-from-agricultural-trade-cut-flowers-in-the-us.html" target="_blank" rel="noopener">farmdoc daily, University of Illinois</a></dd>
       <dt>Notes</dt><dd>Import values are what the US paid at the border, before any florist sets a price. Flower types follow the HS codes; "everything else" includes alstroemeria, gypsophila, hydrangea and gerbera. Flower-by-flower views start in 2015. Potted plants are a separate trade and are not counted.</dd>
     </dl>
@@ -498,7 +503,7 @@ section{position:relative}
   </section>
 </main>
 
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script>
 (function(){
 const D=window.FLOWERS, C=D.cols, B=D.bouquets, SH=D.shops;
@@ -512,20 +517,6 @@ const $=id=>document.getElementById(id);
 const fmt=v=>{v*=1000;return v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(v>=1e8?0:1)+'M':'$'+Math.round(v/1e3)+'K'};
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fullDate=b=>b.date==='Spring'||b.date==='March'?b.date+' 2026':b.date+', 2026';
-
-/* ---------- opening: 17 frames ---------- */
-(function(){
-  const pic=$('gatePic'),imgs=B.map(b=>{const im=new Image();im.src=b.img;im.alt='';pic.appendChild(im);return im});
-  const lit=$('routeLit'),dot=$('routeDot'),L=lit.getTotalLength(),open=$('top');
-  let i=0,t=null;
-  function show(k){imgs.forEach((im,j)=>im.classList.toggle('on',j===k));$('gateCnt').textContent=String(k+1).padStart(2,'0')+' / 17';$('gateDt').textContent=fullDate(B[k]);
-    const p=k/(B.length-1);lit.style.strokeDashoffset=L*(1-p);const pt=lit.getPointAtLength(L*p);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);
-    const f=$('flick');f.style.transition='none';f.style.opacity=.06;requestAnimationFrame(()=>{f.style.transition='opacity .25s';f.style.opacity=0})}
-  function run(){clearInterval(t);open.classList.remove('done');i=0;show(0);t=setInterval(()=>{i++;if(i>=B.length){clearInterval(t);open.classList.add('done');slow();return}show(i)},rm?60:520)}
-  function slow(){let k=B.length-1;t=setInterval(()=>{k=(k+1)%B.length;imgs.forEach((im,j)=>{im.style.transition='opacity 1.4s';im.classList.toggle('on',j===k)});$('gateCnt').textContent=String(k+1).padStart(2,'0')+' / 17';$('gateDt').textContent=fullDate(B[k])},3200)}
-  $('again').onclick=()=>{imgs.forEach(im=>im.style.transition='opacity .35s');run()};
-  setTimeout(run,900);
-})();
 
 /* ---------- prologue drawing: hand-drawn wobble ---------- */
 (function(){const tb=document.querySelector('#couple #turb');if(!tb||rm)return;let s=1;setInterval(()=>tb.setAttribute('seed',(s=s%4+1)),140)})();
@@ -560,7 +551,13 @@ let rot=0,anim=null,cur=N-1;
 const frames=B.map((b,i)=>{const d=document.createElement('div');d.className='fr';d.innerHTML='<div class="in"><img src="'+b.thumb.replace('/t','/b')+'" alt="'+b.name+'" draggable="false"></div><span class="tag">'+String(i+1).padStart(2,'0')+'</span>';d.onclick=()=>{if(!moved)go(i)};stage.appendChild(d);return d});
 const angleOf=i=>i/N*TAU;
 function plat(){const W=stage.clientWidth,H=stage.clientHeight,cx=W/2,cy=H*.74,rx=W*.45,ry=H*.13;
-  $('plat').innerHTML='<defs><radialGradient id="pg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3a2c22"/><stop offset="1" stop-color="#140e0b"/></radialGradient></defs><ellipse cx="'+cx+'" cy="'+(cy+28)+'" rx="'+(rx+40)+'" ry="'+(ry+22)+'" fill="#000" opacity=".5"/><path d="M'+(cx-rx-24)+' '+(cy+4)+' L'+(cx-rx-24)+' '+(cy+18)+' A'+(rx+24)+' '+(ry+12)+' 0 0 0 '+(cx+rx+24)+' '+(cy+18)+' L'+(cx+rx+24)+' '+(cy+4)+'" fill="#0f0b08"/><ellipse cx="'+cx+'" cy="'+(cy+4)+'" rx="'+(rx+24)+'" ry="'+(ry+12)+'" fill="url(#pg)" stroke="#d2b47e" stroke-opacity=".55"/><ellipse cx="'+cx+'" cy="'+(cy+4)+'" rx="'+(rx-30)+'" ry="'+(ry-6)+'" fill="none" stroke="#d2b47e" stroke-opacity=".18"/><ellipse cx="'+cx+'" cy="'+(cy+4)+'" rx="'+(rx*.5)+'" ry="'+(ry*.45)+'" fill="none" stroke="#d2b47e" stroke-opacity=".12"/>'}
+  $('plat').innerHTML='<defs><radialGradient id="pg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3a2c22"/><stop offset="1" stop-color="#140e0b"/></radialGradient></defs><ellipse cx="'+cx+'" cy="'+(cy+28)+'" rx="'+(rx+40)+'" ry="'+(ry+22)+'" fill="#000" opacity=".5"/><path d="M'+(cx-rx-24)+' '+(cy+4)+' L'+(cx-rx-24)+' '+(cy+18)+' A'+(rx+24)+' '+(ry+12)+' 0 0 0 '+(cx+rx+24)+' '+(cy+18)+' L'+(cx+rx+24)+' '+(cy+4)+'" fill="#0f0b08"/><ellipse cx="'+cx+'" cy="'+(cy+4)+'" rx="'+(rx+24)+'" ry="'+(ry+12)+'" fill="url(#pg)" stroke="#d2b47e" stroke-opacity=".55"/><ellipse cx="'+cx+'" cy="'+(cy+4)+'" rx="'+(rx-30)+'" ry="'+(ry-6)+'" fill="none" stroke="#d2b47e" stroke-opacity=".18"/><ellipse cx="'+cx+'" cy="'+(cy+4)+'" rx="'+(rx*.5)+'" ry="'+(ry*.45)+'" fill="none" stroke="#d2b47e" stroke-opacity=".12"/><ellipse cx="'+cx+'" cy="'+(cy+2)+'" rx="'+(rx*.55)+'" ry="'+(ry*.7)+'" fill="url(#pool)"/><defs><radialGradient id="pool"><stop offset="0" stop-color="#ffe7c2" stop-opacity=".28"/><stop offset="1" stop-color="#ffe7c2" stop-opacity="0"/></radialGradient></defs>';rig(W,H,cx,cy)}
+function rig(W,H,cx,cy){const lamps=[W*.16,W*.5,W*.84];let h='<defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3dc" stop-opacity=".34"/><stop offset="1" stop-color="#fff3dc" stop-opacity="0"/></linearGradient><filter id="soft" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="9"/></filter></defs>';
+  h+='<line x1="'+(W*.06)+'" y1="10" x2="'+(W*.94)+'" y2="10" stroke="#3a2e25" stroke-width="5"/><line x1="'+(W*.06)+'" y1="10" x2="'+(W*.94)+'" y2="10" stroke="#5a4a3c" stroke-width="1"/>';
+  lamps.forEach(x=>{const tx=cx+(x-cx)*.18,ty=cy-40,ang=Math.atan2(ty-30,tx-x)*180/Math.PI-90;
+    const bw=58;h+='<polygon points="'+(x-9)+',40 '+(x+9)+',40 '+(tx+bw)+','+(cy+10)+' '+(tx-bw)+','+(cy+10)+'" fill="url(#beam)" filter="url(#soft)" style="mix-blend-mode:screen"/>';
+    h+='<g transform="translate('+x+',10)"><path d="M-12 0 L-12 16 M12 0 L12 16" stroke="#4a3c31" stroke-width="3"/><g transform="translate(0,18) rotate('+ang.toFixed(1)+')"><rect x="-11" y="-12" width="22" height="26" rx="3" fill="#1c1511" stroke="#5a4a3c"/><rect x="-14" y="12" width="28" height="5" rx="1.5" fill="#2a201a" stroke="#5a4a3c"/><path d="M-14 17 L-19 25 M14 17 L19 25" stroke="#5a4a3c" stroke-width="2"/><ellipse cx="0" cy="17" rx="10" ry="2.6" fill="#fff6e6"/><ellipse cx="0" cy="17" rx="16" ry="5" fill="#fff3dc" opacity=".35" filter="url(#soft)"/></g></g>'});
+  $('rig').setAttribute('viewBox','0 0 '+W+' '+H);$('rig').innerHTML=h}
 function layout(){const W=stage.clientWidth,H=stage.clientHeight,cx=W/2,cy=H*.74,rx=W*.45,ry=H*.13;$('hero').style.top=(cy-272+4)+'px';let best=-2,bi=0;
   frames.forEach((f,i)=>{const th=angleOf(i)-rot,d=Math.cos(th),x=cx+rx*Math.sin(th),y=cy+ry*d;
     const s=.5+.5*Math.pow((d+1)/2,1.4);
@@ -570,7 +567,9 @@ function layout(){const W=stage.clientWidth,H=stage.clientHeight,cx=W/2,cy=H*.74
     const match=S.flower==='all'||B[i].kinds.some(k=>KIND2CODE[k]===S.flower);f.classList.toggle('dim',!match);
     if(d>best){best=d;bi=i}});
   frames.forEach((f,i)=>f.classList.toggle('front',i===bi));
-  if(bi!==cur){cur=bi;card();heroShow(bi)}}
+  if(bi!==cur){cur=bi;card();heroShow(bi);fly(bi)}}
+const RL=$('routeLit'),RLen=RL.getTotalLength();RL.style.strokeDasharray=RLen;
+function fly(i){const p=i/(N-1),pt=RL.getPointAtLength(RLen*p),pt2=RL.getPointAtLength(Math.min(RLen,RLen*p+1)),a=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;RL.style.transition='stroke-dashoffset 1s ease';RL.style.strokeDashoffset=RLen*(1-p);$('plane').style.transition='transform 1s ease';$('plane').setAttribute('transform','translate('+pt.x+','+pt.y+') rotate('+(p>=.999?0:a)+')')}
 const heroImgs=B.map(b=>{const im=new Image();im.src=b.img;im.alt=b.name;$('heroIn').appendChild(im);return im});
 function heroShow(i){heroImgs.forEach((im,j)=>im.classList.toggle('on',j===i))}
 function go(i){const target=angleOf(i);let delta=((target-rot)%TAU+TAU*1.5)%TAU-TAU/2;spin(delta,900)}
@@ -582,15 +581,15 @@ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(
 addEventListener('pointerup',()=>{if(!drag)return;drag=null;if(!moved)return;rot-=vel*120/stage.clientWidth*Math.PI;const i=Math.round(((rot%TAU)+TAU)%TAU/TAU*N)%N;go(i)});
 stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go((cur+1)%N);e.preventDefault()}if(e.key==='ArrowLeft'){go((cur+N-1)%N);e.preventDefault()}});
 function card(){const b=B[cur];
-  let h='<h3>'+b.name+'</h3><p class="date">'+fullDate(b)+' · frame '+String(cur+1).padStart(2,'0')+'</p><div class="k"><span class="sc">Where its kind is grown · 2025</span>';
+  let h='<h3>'+b.name+'</h3><p class="date">'+fullDate(b)+' · frame '+String(cur+1).padStart(2,'0')+'</p><div class="k"><span class="sc">Planted and grown at · 2025</span>';
   b.kinds.forEach(k=>{if(k==='plant'){h+='<div class="origin"><h4>'+KINDNAME[k]+'</h4><p>Potted plants are a separate trade, so this one sits outside the import numbers.</p></div>';return}
     const top=shareFor(KIND2CODE[k]).filter(x=>x[1]>.01).slice(0,3);
     h+='<div class="origin"><h4>'+KINDNAME[k]+'</h4><div class="bar">'+top.map(x=>'<i style="width:'+(x[1]*100)+'%;background:'+COL[x[0]]+'"></i>').join('')+'</div><p>'+top.map(x=>x[0]+' '+Math.round(x[1]*100)+'%').join(' · ')+'</p></div>'});
   h+='</div><div class="ctl"><button aria-label="Previous frame" id="prev">&#8592;</button><button aria-label="Next frame" id="next">&#8594;</button><span>or drag the table</span></div>';
   $('card').innerHTML=h;$('prev').onclick=()=>go((cur+N-1)%N);$('next').onclick=()=>go((cur+1)%N)}
 addEventListener('resize',()=>{plat();layout()});
-plat();rot=angleOf(N-1);cur=-1;layout();
-let idle=setInterval(()=>{if(!drag&&!rm&&stage.getBoundingClientRect().top<innerHeight&&stage.getBoundingClientRect().bottom>0)go((cur+1)%N)},4200);
+plat();rot=angleOf(0);cur=-1;layout();
+let idle=setInterval(()=>{if(!drag&&!rm&&stage.getBoundingClientRect().top<innerHeight&&stage.getBoundingClientRect().bottom>0)go((cur+1)%N)},3000);
 stage.addEventListener('pointerdown',()=>{clearInterval(idle)});
 
 /* ---------- florists ---------- */
@@ -613,7 +612,8 @@ function drawCal(){const svg=$('calChart'),W=780,H=260,L=48,T=18,Bm=34;
     h+='<rect x="'+x+'" y="'+yv(vals[i])+'" width="'+(bw-6)+'" height="'+hh+'" fill="'+(peak?'#74202c':'#cdbfa6')+'" data-i="'+i+'"/>';
     h+='<text x="'+(x+(bw-6)/2)+'" y="'+(H-Bm+15)+'" text-anchor="middle">'+'JFMAMJJASOND'[m-1]+'</text>';
     if(m===1)h+='<text x="'+x+'" y="'+(H-3)+'" style="font-size:11px;letter-spacing:.2em">'+Math.floor(r[0]/100)+'</text>';
-    if(peak&&r[0]>=202501)h+='<text class="ann" x="'+(x+(bw-6)/2)+'" y="'+(yv(vals[i])-8)+'" text-anchor="middle">'+(m===1?'Valentine':"Mother's Day")+'</text>'});
+    if(peak&&r[0]>=202501)h+='<text class="ann" x="'+(x+(bw-6)/2)+'" y="'+(yv(vals[i])-8)+'" text-anchor="middle">'+(m===1?'Valentine':"Mother's Day")+'</text>';
+    if(m===12&&r[0]>=202501)h+='<text class="ann" x="'+(x+(bw-6)/2)+'" y="'+(yv(vals[i])-8)+'" text-anchor="middle" style="fill:#8a7d6b">Christmas</text>'});
   svg.innerHTML=h;
   svg.querySelectorAll('rect').forEach(r=>{r.onmousemove=e=>{const i=+r.dataset.i,p=D.mon[i][0];showTip(e,new Date(Math.floor(p/100),p%100-1).toLocaleString('en-US',{month:'long',year:'numeric'})+'<br><b>'+fmt(vals[i])+'</b>')};r.onmouseleave=hideTip});
   const who=ok&&S.country!=='Everywhere'?' from '+S.country:'',what=useRose?'roses':'cut flowers',jan=vals[12],jul=vals[18];
@@ -643,6 +643,8 @@ function drawLedger(ser){const last=ser[S.y1],first=ser[S.y0],rows=ORDER.filter(
 
 /* ---------- nav, reveal, prologue numbers, grain ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.stem .sd').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.sd').forEach(p=>p.style.strokeDashoffset=0);io2.unobserve(e.target)}}),{threshold:.6});document.querySelectorAll('.stem').forEach(el=>io2.observe(el));
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const links=[...document.querySelectorAll('#reels a')];
 const nav=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
