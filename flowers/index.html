@@ -238,7 +238,7 @@ section{position:relative}
   <div class="f"><span class="sc">Grown in</span><div class="chips" id="fCountry"></div></div>
   <div class="f"><span class="sc">The years</span><div class="yrs"><select id="y0" aria-label="From year"></select><span>to</span><select id="y1" aria-label="To year"></select></div></div>
   <div class="now" aria-live="polite"><span class="sc" id="nowLbl">US imports</span><b id="nowVal">$2.73B</b><small id="nowTxt"></small></div>
-  <div class="src">Trade data: <a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>, US imports of cut flowers (HS 0603), 2010–2025. Photographs: my own.</div>
+  <div class="src">Trade data: <a href="https://comtrade.un.org/" target="_blank" rel="noopener">UN Comtrade</a>, US imports of cut flowers (HS 0603), 2010–2025. Photographs: my own.</div>
 </aside>
 
 <main>
@@ -378,7 +378,7 @@ section{position:relative}
     <dl>
       <dt>Written, photographed &amp; built by</dt><dd>Amy U</dd>
       <dt>Flowers</dt><dd>Namo, all year</dd>
-      <dt>Trade data</dt><dd><a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>: US imports, HS 0603 cut flowers, annual 2010–2025 and monthly 2024–2025, customs value in US dollars</dd>
+      <dt>Trade data</dt><dd><a href="https://comtrade.un.org/" target="_blank" rel="noopener">UN Comtrade</a>: US imports, HS 0603 cut flowers, annual 2010–2025 and monthly 2024–2025, customs value in US dollars</dd>
       <dt>Industry figures</dt><dd><a href="https://www.floraldaily.com/article/9820075/why-every-day-is-women-s-day-in-colombian-floriculture" target="_blank" rel="noopener">Asocolflores via FloralDaily</a> (jobs, share held by women) · <a href="https://www.floraldaily.com/article/9836019/colombian-floriculture-how-mother-s-day-exports-create-social-impact-in-rural-communities/" target="_blank" rel="noopener">FloralDaily</a> (hectares)</dd>
       <dt>Miami</dt><dd>US Customs and Border Protection via <a href="https://www.cbsnews.com/miami/news/valentines-day-flower-imports-at-miami-airport" target="_blank" rel="noopener">CBS News</a> and the <a href="https://www.yahoo.com/news/articles/valentine-flower-imports-increase-miami-194252333.html" target="_blank" rel="noopener">Associated Press</a>, February 2026</dd>
       <dt>Imported share</dt><dd><a href="https://farmdocdaily.illinois.edu/2025/02/valentines-day-and-the-gains-from-agricultural-trade-cut-flowers-in-the-us.html" target="_blank" rel="noopener">farmdoc daily, University of Illinois</a></dd>
@@ -501,7 +501,7 @@ function drawCal(){
   const vals=D.mon.map(r=>(useRose?r[4+(okCountry?cidx:0)]:r[1+(okCountry?cidx:0)]));
   const max=Math.max(...vals)*1.1,bw=(W-L-10)/24;
   const yv=v=>H-Bm-(v/max)*(H-T-Bm);let h='';
-  for(let v=0;v<max;v+=max>2e5?100000:50000)h+='<line x1="'+L+'" x2="'+(W-6)+'" y1="'+yv(v)+'" y2="'+yv(v)+'" stroke="#e0d5c1"/><text x="'+(L-6)+'" y="'+(yv(v)+4)+'" text-anchor="end">'+fmt(v).replace('.0','')+'</text>';
+  const st=(m=>{const r=m/4,p=Math.pow(10,Math.floor(Math.log10(r)));return [1,2,2.5,5,10].map(k=>k*p).find(k=>k>=r)})(max);for(let v=0;v<max;v+=st)h+='<line x1="'+L+'" x2="'+(W-6)+'" y1="'+yv(v)+'" y2="'+yv(v)+'" stroke="#e0d5c1"/><text x="'+(L-6)+'" y="'+(yv(v)+4)+'" text-anchor="end">'+fmt(v).replace('.0','')+'</text>';
   const names='JFMAMJJASOND';
   D.mon.forEach((r,i)=>{const m=r[0]%100,peak=(m===1||m===4);const x=L+i*bw+3;
     h+='<rect x="'+x+'" y="'+yv(vals[i])+'" width="'+(bw-6)+'" height="'+(H-Bm-yv(vals[i]))+'" fill="'+(peak?'#74202c':'#c9bca6')+'" data-i="'+i+'"><animate attributeName="height" from="0" to="'+(H-Bm-yv(vals[i]))+'" dur="1.2s" fill="freeze"/><animate attributeName="y" from="'+(H-Bm)+'" to="'+yv(vals[i])+'" dur="1.2s" fill="freeze"/></rect>';
