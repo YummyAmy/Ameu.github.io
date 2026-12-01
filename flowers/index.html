@@ -128,16 +128,16 @@ section{position:relative}
 
 /* reel I turntable */
 .stagewrap{display:grid;grid-template-columns:1fr 250px;gap:22px;margin-top:26px;align-items:center}
-.stage{position:relative;height:480px;overflow:hidden;cursor:grab;user-select:none;touch-action:pan-y}
+.stage{position:relative;height:590px;overflow:hidden;cursor:grab;user-select:none;touch-action:pan-y}
 .stage:active{cursor:grabbing}
 .spot-old{position:absolute;top:-30px;width:180px;height:520px;background:linear-gradient(rgba(255,240,215,.12),rgba(255,240,215,0) 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
 .stage svg.plat{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.hero{position:absolute;width:210px;height:272px;left:50%;margin-left:-105px;z-index:100;pointer-events:none}
-.hero .in{position:absolute;inset:0;border-radius:105px 105px 4px 4px;overflow:hidden;background:#0b0806;border:6px solid #1b130f;box-shadow:0 0 0 1px rgba(210,180,126,.75),0 30px 40px -18px rgba(0,0,0,.9)}
+.hero{position:absolute;width:240px;height:312px;left:50%;margin-left:-120px;z-index:100;pointer-events:none}
+.hero .in{position:absolute;inset:0;border-radius:120px 120px 4px 4px;overflow:hidden;background:#0b0806;border:6px solid #1b130f;box-shadow:0 0 0 1px rgba(210,180,126,.75),0 30px 40px -18px rgba(0,0,0,.9)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
 .hero img.on{opacity:1}
-.fr{position:absolute;left:0;top:0;width:96px;height:126px;transform-origin:50% 100%;will-change:transform}
-.fr .in{position:absolute;inset:0;border-radius:48px 48px 3px 3px;overflow:hidden;background:#0b0806;border:5px solid #1b130f;box-shadow:0 0 0 1px rgba(210,180,126,.55),0 18px 24px -12px rgba(0,0,0,.8)}
+.fr{position:absolute;left:0;top:0;width:106px;height:138px;transform-origin:50% 100%;will-change:transform}
+.fr .in{position:absolute;inset:0;border-radius:53px 53px 3px 3px;overflow:hidden;background:#0b0806;border:5px solid #1b130f;box-shadow:0 0 0 1px rgba(210,180,126,.55),0 18px 24px -12px rgba(0,0,0,.8)}
 .fr img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .fr.dim{opacity:.12!important}
 .fr .tag{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:11px;letter-spacing:.2em;color:#b5a790;opacity:0;transition:opacity .4s}
@@ -558,10 +558,10 @@ function rig(W,H,cx,cy){const lamps=[W*.16,W*.5,W*.84];let h='<defs><linearGradi
     const bw=58;h+='<polygon points="'+(x-9)+',40 '+(x+9)+',40 '+(tx+bw)+','+(cy+10)+' '+(tx-bw)+','+(cy+10)+'" fill="url(#beam)" filter="url(#soft)" style="mix-blend-mode:screen"/>';
     h+='<g transform="translate('+x+',10)"><path d="M-12 0 L-12 16 M12 0 L12 16" stroke="#4a3c31" stroke-width="3"/><g transform="translate(0,18) rotate('+ang.toFixed(1)+')"><rect x="-11" y="-12" width="22" height="26" rx="3" fill="#1c1511" stroke="#5a4a3c"/><rect x="-14" y="12" width="28" height="5" rx="1.5" fill="#2a201a" stroke="#5a4a3c"/><path d="M-14 17 L-19 25 M14 17 L19 25" stroke="#5a4a3c" stroke-width="2"/><ellipse cx="0" cy="17" rx="10" ry="2.6" fill="#fff6e6"/><ellipse cx="0" cy="17" rx="16" ry="5" fill="#fff3dc" opacity=".35" filter="url(#soft)"/></g></g>'});
   $('rig').setAttribute('viewBox','0 0 '+W+' '+H);$('rig').innerHTML=h}
-function layout(){const W=stage.clientWidth,H=stage.clientHeight,cx=W/2,cy=H*.74,rx=W*.45,ry=H*.13;$('hero').style.top=(cy-272+4)+'px';let best=-2,bi=0;
+function layout(){const W=stage.clientWidth,H=stage.clientHeight,cx=W/2,cy=H*.74,rx=W*.45,ry=H*.13;$('hero').style.top=(cy-312+4)+'px';let best=-2,bi=0;
   frames.forEach((f,i)=>{const th=angleOf(i)-rot,d=Math.cos(th),x=cx+rx*Math.sin(th),y=cy+ry*d;
     const s=.5+.5*Math.pow((d+1)/2,1.4);
-    f.style.transform='translate('+(x-48)+'px,'+(y-126)+'px) scale('+s.toFixed(3)+')';
+    f.style.transform='translate('+(x-53)+'px,'+(y-138)+'px) scale('+s.toFixed(3)+')';
     f.style.zIndex=Math.round(100+d*100);f.style.opacity=(.3+.7*(d+1)/2).toFixed(2);
     f.querySelector('img').style.filter='brightness('+(.45+.55*(d+1)/2).toFixed(2)+')';
     const match=S.flower==='all'||B[i].kinds.some(k=>KIND2CODE[k]===S.flower);f.classList.toggle('dim',!match);
