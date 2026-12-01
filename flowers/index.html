@@ -501,7 +501,7 @@ section{position:relative}
   </section>
 </main>
 
-<script src="data.js?v=6"></script>
+<script src="data.js?v=7"></script>
 <script>
 (function(){
 const D=window.FLOWERS, C=D.cols, B=D.bouquets, SH=D.shops;
@@ -546,7 +546,7 @@ function update(){
 /* ---------- REEL I: turntable ---------- */
 const stage=$('stage'),N=B.length,TAU=Math.PI*2;
 let rot=0,anim=null,cur=N-1;
-const frames=B.map((b,i)=>{const d=document.createElement('div');d.className='fr';d.innerHTML='<div class="in"><img src="'+b.thumb.replace('/t','/b')+'" alt="'+b.name+'" draggable="false"></div><span class="tag">'+String(i+1)+'</span>';d.onclick=()=>{if(!moved)go(i)};stage.appendChild(d);return d});
+const frames=B.map((b,i)=>{const d=document.createElement('div');d.className='fr';d.innerHTML='<div class="in"><img src="'+b.img+'" alt="'+b.name+'" draggable="false"></div><span class="tag">'+String(i+1)+'</span>';d.onclick=()=>{if(!moved)go(i)};stage.appendChild(d);return d});
 const angleOf=i=>i/N*TAU;
 function plat(){const W=stage.clientWidth,H=stage.clientHeight,cx=W/2,cy=H*.74,rx=W*.45,ry=H*.13;
   $('plat').innerHTML='<defs><radialGradient id="pg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3a2c22"/><stop offset="1" stop-color="#140e0b"/></radialGradient></defs><ellipse cx="'+cx+'" cy="'+(cy+28)+'" rx="'+(rx+40)+'" ry="'+(ry+22)+'" fill="#000" opacity=".5"/><path d="M'+(cx-rx-24)+' '+(cy+4)+' L'+(cx-rx-24)+' '+(cy+18)+' A'+(rx+24)+' '+(ry+12)+' 0 0 0 '+(cx+rx+24)+' '+(cy+18)+' L'+(cx+rx+24)+' '+(cy+4)+'" fill="#0f0b08"/><ellipse cx="'+cx+'" cy="'+(cy+4)+'" rx="'+(rx+24)+'" ry="'+(ry+12)+'" fill="url(#pg)" stroke="#d2b47e" stroke-opacity=".55"/><ellipse cx="'+cx+'" cy="'+(cy+4)+'" rx="'+(rx-30)+'" ry="'+(ry-6)+'" fill="none" stroke="#d2b47e" stroke-opacity=".18"/><ellipse cx="'+cx+'" cy="'+(cy+4)+'" rx="'+(rx*.5)+'" ry="'+(ry*.45)+'" fill="none" stroke="#d2b47e" stroke-opacity=".12"/><ellipse cx="'+cx+'" cy="'+(cy+2)+'" rx="'+(rx*.55)+'" ry="'+(ry*.7)+'" fill="url(#pool)"/><defs><radialGradient id="pool"><stop offset="0" stop-color="#ffe7c2" stop-opacity=".28"/><stop offset="1" stop-color="#ffe7c2" stop-opacity="0"/></radialGradient></defs>';rig(W,H,cx,cy)}
