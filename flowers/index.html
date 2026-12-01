@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%225%22 fill=%22%2374202c%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Way Home · Amy U</title>
+<meta name="description" content="Seventeen frames of flowers that came home, and the long road their kind travels to reach an American table. A data story by Amy U.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16110e; --ink2:#221a15; --ivory:#f3ecdf; --paper:#ebe2d0; --line:#cfc3ad;
+  --oxblood:#74202c; --bottle:#24392f; --gold:#a8895a; --gold2:#c9ad7c; --muted:#8a7d6b; --rose:#b88b86;
+  --rail:236px;
+  --serif:"EB Garamond",Garamond,Georgia,serif; --display:"Bodoni Moda","Didot",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{font-family:var(--serif);color:var(--ink);background:var(--ivory);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sc{font-family:var(--serif);text-transform:uppercase;letter-spacing:.28em;font-size:11px}
+
+/* ===== film texture ===== */
+#grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.13;mix-blend-mode:overlay;background-size:160px 160px;animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-3%,2%)}33%{transform:translate(2%,-4%)}50%{transform:translate(-4%,-1%)}67%{transform:translate(3%,3%)}83%{transform:translate(-1%,4%)}100%{transform:translate(1%,-2%)}}
+.weave{animation:weave 7s ease-in-out infinite}
+@keyframes weave{0%,100%{transform:translate(0,0)}25%{transform:translate(.4px,-.3px)}50%{transform:translate(-.3px,.4px)}75%{transform:translate(.2px,.2px)}}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:59;background:radial-gradient(ellipse at 55% 50%,transparent 55%,rgba(30,18,10,.28) 100%)}
+
+/* ===== rail ===== */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);background:var(--ink);color:#e6dccb;z-index:40;display:flex;flex-direction:column;padding:22px 20px 16px;border-right:1px solid #2e241d;overflow-y:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.by{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.by b{font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:.02em}
+.by nav{display:flex;gap:9px}
+.by nav a{width:22px;height:22px;display:grid;place-items:center;border:1px solid #4a3c31;border-radius:50%;color:#d9cbb3;transition:.3s}
+.by nav a:hover{border-color:var(--gold2);color:var(--gold2)}
+.by svg{width:11px;height:11px;fill:currentColor}
+.rail hr{border:0;border-top:1px solid #3a2e25;margin:14px 0}
+.reels a{display:flex;gap:10px;align-items:baseline;text-decoration:none;padding:3px 0;color:#9d8f7b;font-size:14.5px;transition:color .3s}
+.reels a i{font-style:normal;font-family:var(--display);font-size:11px;width:18px;color:#6f6152}
+.reels a.on{color:#f3ecdf}.reels a.on i{color:var(--gold2)}
+.f{margin-top:12px}
+.f .sc{color:#8d7f6c;display:block;margin-bottom:6px;font-size:10px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid #43362c;border-radius:20px;padding:2px 9px 3px;font-size:13px;color:#c9bca6;transition:.25s;line-height:1.35}
+.chip:hover{border-color:#7c6650}
+.chip.on{background:#e9dfcc;color:var(--ink);border-color:#e9dfcc}
+.chip[disabled]{opacity:.3;cursor:default}
+.yrs{display:flex;align-items:center;gap:8px;font-size:14px;color:#c9bca6}
+.yrs select{background:#221a15;color:#e9dfcc;border:1px solid #43362c;border-radius:4px;font:inherit;font-size:14px;padding:2px 4px}
+.now{margin-top:14px;padding:10px 12px;border:1px solid #3a2e25;border-radius:3px;background:#1d1612}
+.now .sc{font-size:9.5px;color:#8d7f6c}
+.now b{display:block;font-family:var(--display);font-weight:400;font-size:26px;color:#f3ecdf;line-height:1.15;margin-top:3px}
+.now small{display:block;color:#9d8f7b;font-size:12.5px;line-height:1.35;margin-top:3px}
+.src{margin-top:auto;padding-top:14px;font-size:12px;color:#7f7262;line-height:1.45}
+.src a{color:#b9a78c}
+
+/* ===== main ===== */
+main{margin-left:var(--rail)}
+section{position:relative}
+.wrap{max-width:900px;margin:0 auto;padding:0 56px}
+.reveal{opacity:0;filter:blur(7px);transform:translateY(10px);transition:opacity 1.6s ease,filter 1.8s ease,transform 1.6s ease}
+.reveal.in{opacity:1;filter:blur(0);transform:none}
+.d1{transition-delay:.25s}.d2{transition-delay:.55s}.d3{transition-delay:.9s}.d4{transition-delay:1.3s}
+
+/* opening titles */
+.open{background:var(--ink);color:#efe6d6;height:900px;max-height:100vh;min-height:620px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.open:before,.open:after{content:"";position:absolute;left:0;right:0;height:9%;background:#000;z-index:2}
+.open:before{top:0}.open:after{bottom:0}
+.leak{position:absolute;inset:-20%;background:radial-gradient(circle at 70% 30%,rgba(196,120,60,.22),transparent 45%),radial-gradient(circle at 20% 80%,rgba(120,30,40,.25),transparent 50%);animation:leak 14s ease-in-out infinite alternate}
+@keyframes leak{to{transform:translate(-4%,3%) scale(1.08);opacity:.75}}
+.open .t{position:relative;z-index:3;animation:flick 6s infinite}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:1}48%{opacity:.93}49%{opacity:1}83%{opacity:.96}}
+.presents{opacity:0;animation:fade 3.2s .4s ease forwards}
+.title{font-family:var(--display);font-weight:400;font-style:italic;font-size:86px;line-height:1;letter-spacing:-.01em;margin:26px 0 18px;opacity:0;animation:fade 3.4s 1.8s ease forwards}
+.sub{max-width:520px;margin:0 auto;font-size:19px;color:#c9bca6;opacity:0;animation:fade 3s 3.2s ease forwards}
+.roll{margin-top:34px;opacity:0;animation:fade 2.5s 4.4s ease forwards;color:#8d7f6c}
+.roll span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+@keyframes fade{to{opacity:1}}
+
+/* prologue */
+.pro{padding:92px 0 70px;background:linear-gradient(var(--ivory),var(--paper))}
+.pro h2{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.12;letter-spacing:-.01em;max-width:700px}
+.pro h2 em{color:var(--oxblood)}
+.pro p.lede{font-size:20px;max-width:620px;margin-top:20px;color:#3b3029}
+.scene{margin:38px auto 0;max-width:640px;position:relative}
+.scene svg{width:100%;height:auto;display:block}
+.scene path,.scene circle,.scene ellipse{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.scene.in path,.scene.in circle,.scene.in ellipse{animation:draw 5.5s cubic-bezier(.6,.05,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.namo{text-align:center;font-style:italic;font-size:13px;letter-spacing:.14em;color:var(--muted);margin-top:4px;opacity:0;transition:opacity 2.5s 4.5s}
+.scene.in + .namo{opacity:1}
+
+/* reel headers */
+.reel{padding:84px 0 76px}
+.rh{display:flex;align-items:baseline;gap:18px;margin-bottom:8px}
+.rh .num{font-family:var(--display);font-size:13px;letter-spacing:.3em;color:var(--gold)}
+.rh .rule{flex:1;border-top:1px solid var(--line)}
+.ded{font-family:var(--display);font-style:italic;font-weight:400;font-size:38px;line-height:1.15;max-width:720px}
+.copy{font-size:18.5px;max-width:640px;margin-top:14px;color:#3b3029}
+.copy b{font-weight:500;color:var(--ink)}
+.dark{background:var(--ink);color:#e9dfcc}
+.dark .copy{color:#bfb19b}.dark .copy b{color:#f3ecdf}
+.dark .rh .rule{border-color:#3a2e25}
+.dark .ded{color:#f3ecdf}
+
+/* reel I: projector */
+.projector{display:grid;grid-template-columns:1fr 250px;gap:30px;margin-top:34px;align-items:start}
+.frame{position:relative;background:#0d0a08;padding:14px;border-radius:2px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.frame .img{position:relative;aspect-ratio:4/4.4;overflow:hidden;background:#000}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease,transform 9s ease;transform:scale(1.04)}
+.frame img.show{opacity:1;transform:scale(1)}
+.frame .gate{position:absolute;inset:14px;pointer-events:none;box-shadow:inset 0 0 80px rgba(0,0,0,.55);border-radius:6px}
+.frame .no{position:absolute;left:24px;top:22px;color:#f3ecdf;font-size:11px;letter-spacing:.25em;text-shadow:0 1px 3px #000;z-index:2}
+.card h3{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.15}
+.card .date{color:var(--muted);font-style:italic;margin-top:4px}
+.card .k{margin-top:18px}
+.card .k .sc{font-size:10px;color:var(--muted)}
+.origin{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.origin h4{font-weight:500;font-size:15px}
+.origin .bar{display:flex;height:6px;margin:7px 0 5px;background:#e2d8c5}
+.origin .bar i{display:block;height:100%}
+.origin p{font-size:13.5px;color:#5c4f43;line-height:1.4}
+.note{font-size:13.5px;color:#5c4f43;font-style:italic;margin-top:10px}
+.ctl{display:flex;gap:8px;margin-top:16px}
+.ctl button{border:1px solid var(--line);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;transition:.25s}
+.ctl button:hover{background:var(--ink);color:var(--ivory)}
+.strip{margin-top:26px;background:#0d0a08;padding:16px 10px;position:relative;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#4a3c31 transparent}
+.strip:before,.strip:after{content:"";position:absolute;left:0;width:var(--w,100%);height:7px;background:repeating-linear-gradient(90deg,transparent 0 7px,#e9dfcc 7px 15px,transparent 15px 22px);opacity:.55}
+.strip:before{top:4px}.strip:after{bottom:4px}
+.strip .row{display:flex;gap:7px;width:max-content}
+.strip button{width:68px;height:80px;position:relative;opacity:.42;filter:sepia(.5);transition:opacity .4s,filter .4s,transform .4s}
+.strip button img{width:100%;height:100%;object-fit:cover;display:block}
+.strip button.on{opacity:1;filter:none;outline:1px solid var(--gold2);outline-offset:2px}
+.strip button.dim{opacity:.12}
+.strip button:hover{opacity:.9;filter:none}
+.log{display:flex;gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.log div{flex:1;text-align:center;padding-top:8px;font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.log div span{display:block;height:28px;display:flex;justify-content:center;align-items:flex-end;gap:3px;margin-bottom:5px}
+.log div span i{width:7px;height:7px;border-radius:50%;background:var(--oxblood);display:block}
+
+/* reel II: ledger + chart */
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:38px;margin-top:34px;align-items:start}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--serif);fill:#9d8f7b;font-size:12px}
+.chart .ann{fill:#e9dfcc;font-style:italic;font-size:13px}
+.ledger{font-size:15px}
+.ledger .hd{display:grid;grid-template-columns:1fr 70px 56px 56px;gap:8px;color:#8d7f6c;padding-bottom:7px;border-bottom:1px solid #3a2e25}
+.ledger .r{display:grid;grid-template-columns:1fr 70px 56px 56px;gap:8px;padding:7px 0;border-bottom:1px dotted #3a2e25;align-items:center;cursor:pointer;transition:background .3s}
+.ledger .r:hover,.ledger .r.on{background:#241c16}
+.ledger .r span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.ledger .r span:first-child{display:flex;align-items:center;gap:8px}
+.ledger .sw{width:9px;height:9px;border-radius:50%;flex:none}
+.ledger .up{color:#c9ad7c}.ledger .dn{color:#b88b86}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:42px;border-top:1px solid #3a2e25}
+.facts div{padding:18px 18px 4px 0}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:40px;color:#f3ecdf;line-height:1}
+.facts span{display:block;margin-top:7px;font-size:14.5px;color:#a99a84;line-height:1.4}
+
+/* reel III: calendar */
+.cal{margin-top:30px}
+.cal .chart text{fill:#7a6d5d}
+.cal .chart .ann{fill:var(--oxblood);font-size:14px}
+.legend{display:flex;gap:18px;font-size:13.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.quote{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;border-top:1px solid var(--line);padding-top:26px}
+.quote b{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;color:var(--oxblood)}
+.quote p{font-size:18px;max-width:520px;color:#3b3029}
+
+/* reel IV */
+.ivory2{background:var(--paper)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:36px}
+.big div{border-top:1px solid var(--ink);padding-top:14px}
+.big b{display:block;font-family:var(--display);font-weight:400;font-size:62px;line-height:1}
+.big span{display:block;font-size:16px;color:#4b3f35;margin-top:8px;max-width:300px}
+.close{font-family:var(--display);font-style:italic;font-size:30px;line-height:1.25;max-width:640px;margin-top:52px}
+
+/* credits */
+.credits{background:#000;color:#cfc3ad;text-align:center;padding:90px 0 120px;overflow:hidden}
+.credits .end{font-family:var(--display);font-style:italic;font-size:52px;color:#f3ecdf;margin-bottom:40px}
+.credits dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;max-width:620px;margin:0 auto;text-align:left}
+.credits dt{text-align:right;color:#7f7262;text-transform:uppercase;letter-spacing:.22em;font-size:11px;padding-top:4px}
+.credits dd{font-size:15.5px}
+.credits dd a{color:#e9dfcc;text-decoration-color:#5a4a3c;text-underline-offset:3px}
+.credits .fin{margin-top:56px;font-size:12px;letter-spacing:.4em;color:#6f6152}
+.credits .love{margin-top:12px;font-style:italic;font-size:13px;letter-spacing:.14em;color:#8d7f6c}
+
+.tip{position:fixed;pointer-events:none;background:#16110e;color:#efe6d6;font-size:13px;padding:6px 9px;border-radius:3px;opacity:0;transition:opacity .2s;z-index:70;max-width:220px;line-height:1.35}
+
+@media (max-width:860px){
+  :root{--rail:0px}
+  .rail{position:relative;width:auto;height:auto;bottom:auto}
+  .wrap{padding:0 22px}
+  .projector,.two{grid-template-columns:1fr}
+  .title{font-size:54px}
+  .pro h2{font-size:32px}.ded{font-size:28px}
+  .facts,.big{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;filter:none;transform:none}
+  .presents,.title,.sub,.roll{opacity:1}
+  .scene path,.scene circle,.scene ellipse{stroke-dashoffset:0}
+  .namo{opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="tip" id="tip"></div>
+
+<aside class="rail" aria-label="Filters and chapters">
+  <div class="by">
+    <b>Amy U</b>
+    <nav>
+      <a href="https://www.linkedin.com/in/ame-u-395a25111/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+      <a href="https://github.com/YummyAmy" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://intervalstudio.dev" target="_blank" rel="noopener" aria-label="intervalstudio.dev"><svg viewBox="0 0 24 24"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm7.9 10h-3.4a17 17 0 0 0-1.4-6.4A9 9 0 0 1 19.9 11zM12 3c1 1.2 2.3 3.8 2.5 8h-5C9.7 6.8 11 4.2 12 3zM8.9 4.6A17 17 0 0 0 7.5 11H4.1a9 9 0 0 1 4.8-6.4zM4.1 13h3.4c.1 2.4.6 4.6 1.4 6.4A9 9 0 0 1 4.1 13zm7.9 8c-1-1.2-2.3-3.8-2.5-8h5c-.2 4.2-1.5 6.8-2.5 8zm3.1-1.6c.8-1.8 1.3-4 1.4-6.4h3.4a9 9 0 0 1-4.8 6.4z"/></svg></a>
+    </nav>
+  </div>
+  <hr>
+  <div class="reels" id="reels">
+    <a href="#prologue"><i>·</i>Prologue</a>
+    <a href="#give"><i>I</i>For those who give</a>
+    <a href="#grow"><i>II</i>For those who grow</a>
+    <a href="#receive"><i>III</i>For those who receive</a>
+    <a href="#doubt"><i>IV</i>For those who doubt</a>
+    <a href="#credits"><i>·</i>Credits</a>
+  </div>
+  <hr>
+  <div class="f"><span class="sc">The flower</span><div class="chips" id="fFlower"></div></div>
+  <div class="f"><span class="sc">Grown in</span><div class="chips" id="fCountry"></div></div>
+  <div class="f"><span class="sc">The years</span><div class="yrs"><select id="y0" aria-label="From year"></select><span>to</span><select id="y1" aria-label="To year"></select></div></div>
+  <div class="now" aria-live="polite"><span class="sc" id="nowLbl">US imports</span><b id="nowVal">$2.73B</b><small id="nowTxt"></small></div>
+  <div class="src">Trade data: <a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>, US imports of cut flowers (HS 0603), 2010–2025. Photographs: my own.</div>
+</aside>
+
+<main>
+  <!-- OPENING TITLES -->
+  <section class="open" id="top">
+    <div class="leak"></div>
+    <div class="t weave">
+      <p class="sc presents">Amy U presents</p>
+      <h1 class="title">The Long Way Home</h1>
+      <p class="sub">Seventeen frames of flowers that came home this year, and the long road their kind travels to reach an American table.</p>
+      <p class="sc roll"><span>Scroll to roll film</span></p>
+    </div>
+  </section>
+
+  <!-- PROLOGUE -->
+  <section class="pro" id="prologue">
+    <div class="wrap">
+      <h2 class="reveal">Nearly four in five flowers sold in America were grown in <em>another country</em>. Some of them found their way to my table.</h2>
+      <p class="lede reveal d1">In 2025 the United States imported <b id="pTotal">$2.73 billion</b> of cut flowers, <span id="pGrowth">2.6 times</span> what it imported in 2010. Six of every ten dollars went to Colombia. This is a film about that journey, told through the bouquets one person kept bringing home.</p>
+      <div class="scene" id="scene">
+        <svg viewBox="0 0 640 340" fill="none" stroke="#2a2420" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Line drawing of a man's hand in a suit sleeve offering a bouquet to a woman's hand">
+          <path d="M0 236 C60 226 120 222 168 224"/><path d="M0 292 C64 290 124 286 170 278"/><path d="M168 224 C174 236 176 262 170 278"/>
+          <circle cx="150" cy="268" r="2.2"/><circle cx="138" cy="270" r="2.2"/>
+          <path d="M40 240 C70 250 100 254 130 250" opacity=".45"/>
+          <path d="M168 226 L196 230 C200 244 200 262 196 274 L170 278"/>
+          <ellipse cx="184" cy="250" rx="4" ry="5.5" stroke="#a8895a"/>
+          <path d="M196 232 C210 226 226 224 238 228 C246 230 250 236 246 240"/>
+          <path d="M246 240 C252 242 256 248 252 254 C258 256 260 262 254 266 C258 270 256 276 248 276 C242 280 226 280 212 276 L196 272"/>
+          <path d="M232 244 C240 244 246 246 250 252" opacity=".7"/><path d="M228 256 C238 256 246 258 252 264" opacity=".7"/>
+          <path d="M214 230 C226 236 240 240 252 238 C258 236 260 230 254 228"/>
+          <path d="M206 276 L192 300 M214 277 L204 304 M222 278 L218 302"/>
+          <path d="M236 228 L300 96 C330 92 368 100 392 118 L262 262"/>
+          <path d="M300 96 C312 112 316 130 312 150" opacity=".5"/><path d="M392 118 C376 124 362 134 352 148" opacity=".5"/>
+          <path d="M244 236 C252 226 262 230 258 240 C268 236 274 244 264 248" stroke="#74202c"/>
+          <path d="M258 240 C254 252 248 262 240 268 M260 242 C262 256 266 266 272 272" stroke="#74202c"/>
+          <g stroke-width="1.2">
+            <path d="M330 92 C322 76 336 62 352 66 C366 60 380 74 372 88 C376 100 362 110 348 106 C336 110 326 102 330 92 Z" stroke="#74202c"/>
+            <path d="M344 84 C342 76 352 72 356 78 C362 80 360 90 352 90 C346 92 342 88 346 84" stroke="#74202c"/>
+            <path d="M336 86 C340 96 352 100 364 94" opacity=".7" stroke="#74202c"/>
+            <path d="M296 100 C288 88 298 76 310 80 C320 74 332 86 326 96 C330 106 318 114 308 110 C298 114 290 108 296 100 Z" stroke="#74202c"/>
+            <path d="M306 94 C304 88 312 86 314 90 C318 92 316 98 310 98" stroke="#74202c"/>
+            <path d="M384 92 C380 82 388 74 396 78 C402 84 398 96 390 98 Z" stroke="#74202c"/>
+            <path d="M386 98 C388 104 386 110 382 114"/>
+            <path d="M318 70 C312 50 318 32 328 22"/><path d="M318 70 C302 56 290 50 278 52"/><path d="M318 70 C330 54 344 48 358 50"/>
+            <path d="M328 22 C330 36 326 54 318 70"/><path d="M278 52 C290 58 304 64 318 70"/><path d="M358 50 C346 58 334 64 318 70"/>
+            <path d="M318 70 L312 42 M318 70 L326 44 M318 70 L304 48" opacity=".6"/>
+            <circle cx="312" cy="41" r="1.6"/><circle cx="326" cy="43" r="1.6"/><circle cx="304" cy="47" r="1.6"/>
+            <path d="M372 112 C392 108 410 114 420 128 C402 132 386 126 372 112 Z" stroke="#24392f"/>
+            <path d="M374 114 C390 118 404 122 418 128" opacity=".5" stroke="#24392f"/>
+            <path d="M288 106 C270 98 256 100 246 110 C262 118 278 116 288 106 Z" stroke="#24392f"/>
+            <circle cx="282" cy="80" r="2"/><circle cx="276" cy="90" r="1.6"/><circle cx="270" cy="76" r="1.8"/>
+            <circle cx="404" cy="98" r="1.8"/><circle cx="410" cy="88" r="1.6"/><circle cx="400" cy="70" r="1.8"/>
+            <circle cx="366" cy="56" r="1.6"/><circle cx="372" cy="46" r="1.8"/>
+            <path d="M282 80 L290 92 M276 90 L290 96 M270 76 L288 88 M404 98 L392 102 M410 88 L394 96 M400 70 L388 84 M366 56 L360 66 M372 46 L364 62" opacity=".55"/>
+          </g>
+          <g transform="translate(-118 -4)">
+            <path d="M800 160 C722 170 600 192 532 214"/><path d="M800 200 C700 214 610 230 558 246"/>
+            <path d="M540 210 C536 222 540 238 548 248" stroke="#a8895a"/><path d="M548 206 C544 220 548 236 556 246" stroke="#a8895a"/>
+            <path d="M532 214 C514 214 494 210 476 202"/>
+            <path d="M476 202 C468 198 464 204 470 208 L490 218"/>
+            <path d="M558 246 C538 252 514 252 494 246"/>
+            <path d="M490 218 C474 222 458 222 446 220 C440 220 440 228 448 230 C464 232 478 234 492 232"/>
+            <path d="M492 232 C478 238 462 240 452 240 C446 242 448 248 456 248 C472 248 484 246 496 244"/>
+            <path d="M496 244 C486 250 474 254 466 256 C460 258 464 264 472 262 C482 260 492 254 500 250"/>
+          </g>
+          <path d="M120 318 C260 312 420 312 540 318" stroke-width=".7" opacity=".35"/>
+        </svg>
+      </div>
+      <p class="namo">from namo, with love</p>
+    </div>
+  </section>
+
+  <!-- REEL I -->
+  <section class="reel" id="give">
+    <div class="wrap">
+      <div class="rh reveal"><span class="num">REEL I</span><span class="rule"></span></div>
+      <h2 class="ded reveal">For those who give: the ones who stop on the way home.</h2>
+      <p class="copy reveal d1">Seventeen frames, March to November 2026. Pick one, and the card shows which countries grow most of America's imports of that kind of flower.</p>
+      <div class="projector reveal d2">
+        <div class="frame weave"><span class="no sc" id="fno">Frame 17</span><div class="img" id="fimg"></div><div class="gate"></div></div>
+        <div class="card" id="card"></div>
+      </div>
+      <div class="strip reveal d2" id="strip"><div class="row" id="row"></div></div>
+      <div class="log reveal d3" id="log"></div>
+    </div>
+  </section>
+
+  <!-- REEL II -->
+  <section class="reel dark" id="grow">
+    <div class="wrap">
+      <div class="rh reveal"><span class="num">REEL II</span><span class="rule"></span></div>
+      <h2 class="ded reveal">For those who grow: the hands that cut them at dawn.</h2>
+      <p class="copy reveal d1" id="growCopy"></p>
+      <div class="two">
+        <div class="reveal d2"><svg class="chart" id="area" viewBox="0 0 470 300"></svg></div>
+        <div class="ledger reveal d3" id="ledger"></div>
+      </div>
+      <div class="facts reveal d3">
+        <div><b>240,000</b><span>jobs generated by Colombia's flower industry</span></div>
+        <div><b>60%</b><span>of those jobs held by women</span></div>
+        <div><b>11,173</b><span>hectares of Colombian land growing flowers for export</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REEL III -->
+  <section class="reel" id="receive">
+    <div class="wrap">
+      <div class="rh reveal"><span class="num">REEL III</span><span class="rule"></span></div>
+      <h2 class="ded reveal">For those who receive: whoever finds them waiting on the counter.</h2>
+      <p class="copy reveal d1" id="calCopy"></p>
+      <div class="cal reveal d2"><svg class="chart" id="calChart" viewBox="0 0 780 260"></svg>
+        <div class="legend" id="calLegend"></div></div>
+      <div class="quote reveal d3"><b>990M</b><p>stems of cut flowers that US Customs and Border Protection expected to inspect at Miami International Airport in the weeks before Valentine's Day 2026. Around nine in ten Valentine's flowers sold in the US come through Miami.</p></div>
+    </div>
+  </section>
+
+  <!-- REEL IV -->
+  <section class="reel ivory2" id="doubt">
+    <div class="wrap">
+      <div class="rh reveal"><span class="num">REEL IV</span><span class="rule"></span></div>
+      <h2 class="ded reveal">For those who doubt: the ones who say flowers only die.</h2>
+      <p class="copy reveal d1">They do, in about a week. So does every good evening. Here is what a country pays, every year, for something it knows will not last.</p>
+      <div class="big">
+        <div class="reveal d1"><b id="b1">$1.25B</b><span id="b1t">on imported roses alone in 2025, close to half of every flower dollar.</span></div>
+        <div class="reveal d2"><b id="b2">2.6×</b><span id="b2t">more spent on imported flowers in 2025 than in 2010.</span></div>
+        <div class="reveal d3"><b>99%</b><span>of imported carnations and chrysanthemums came from Colombia in 2025.</span></div>
+        <div class="reveal d4"><b>51%</b><span>of imported orchids came from Thailand. The Netherlands sent another third.</span></div>
+      </div>
+      <p class="close reveal">A bouquet is somebody's wage on a farm outside Bogotá, a night flight into Miami, an inspector's careful hands, and somebody's evening made a little softer. That's not nothing.</p>
+    </div>
+  </section>
+
+  <!-- CREDITS -->
+  <section class="credits" id="credits">
+    <p class="end">Fin.</p>
+    <dl>
+      <dt>Written, photographed &amp; built by</dt><dd>Amy U</dd>
+      <dt>Flowers</dt><dd>Namo, all year</dd>
+      <dt>Trade data</dt><dd><a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>: US imports, HS 0603 cut flowers, annual 2010–2025 and monthly 2024–2025, customs value in US dollars</dd>
+      <dt>Industry figures</dt><dd><a href="https://www.floraldaily.com/article/9820075/why-every-day-is-women-s-day-in-colombian-floriculture" target="_blank" rel="noopener">Asocolflores via FloralDaily</a> (jobs, share held by women) · <a href="https://www.floraldaily.com/article/9836019/colombian-floriculture-how-mother-s-day-exports-create-social-impact-in-rural-communities/" target="_blank" rel="noopener">FloralDaily</a> (hectares)</dd>
+      <dt>Miami</dt><dd>US Customs and Border Protection via <a href="https://www.cbsnews.com/miami/news/valentines-day-flower-imports-at-miami-airport" target="_blank" rel="noopener">CBS News</a> and the <a href="https://www.yahoo.com/news/articles/valentine-flower-imports-increase-miami-194252333.html" target="_blank" rel="noopener">Associated Press</a>, February 2026</dd>
+      <dt>Imported share</dt><dd><a href="https://farmdocdaily.illinois.edu/2025/02/valentines-day-and-the-gains-from-agricultural-trade-cut-flowers-in-the-us.html" target="_blank" rel="noopener">farmdoc daily, University of Illinois</a></dd>
+      <dt>Notes</dt><dd>Values are what the US paid at import, before any florist sets a price. Flower types follow the HS codes; "everything else" covers alstroemeria, gypsophila, hydrangea, gerbera and more. Lilies have their own code from 2012, so flower-by-flower views start in 2015. Potted plants are a different trade and are not counted here.</dd>
+    </dl>
+    <p class="fin">THE END</p>
+    <p class="love">from namo, with love</p>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script>
+(function(){
+const D=window.FLOWERS, C=D.cols; // World,Colombia,Ecuador,Netherlands,Canada,Mexico,Costa Rica,Guatemala,Thailand
+const COL={Colombia:'#7a2430',Ecuador:'#b08d57',Netherlands:'#2e4a3d',Canada:'#8e8a7e',Mexico:'#a46a4e','Costa Rica':'#6e7f5a',Guatemala:'#5b5470',Thailand:'#9a6f8e','Rest of world':'#5a4c40'};
+const FLOW=[['all','All flowers'],['11','Roses'],['12','Carnations'],['14','Mums'],['15','Lilies'],['13','Orchids'],['19','Everything else']];
+const KIND2CODE={rose:'11',carnation:'12',mum:'14',lily:'15',orchid:'13',other:'19'};
+const KINDNAME={rose:'Roses',carnation:'Carnations',mum:'Chrysanthemums',lily:'Lilies',orchid:'Orchids',other:'The rest of the bouquet',plant:'A living plant'};
+const COUNTRIES=['Everywhere','Colombia','Ecuador','Netherlands','Canada','Mexico','Costa Rica','Guatemala','Thailand'];
+const S={flower:'all',country:'Everywhere',y0:2010,y1:2025,frame:16};
+const $=id=>document.getElementById(id);
+const fmt=v=>{v*=1000;return v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(v>=1e8?0:1)+'M':'$'+Math.round(v/1e3)+'K'};
+const ci=c=>C.indexOf(c);
+
+// ---- data access
+function series(flower,y0,y1){ // returns {year: {country: value}} incl World
+  const out={};
+  if(flower==='all'){D.ann.forEach(r=>{if(r[0]>=y0&&r[0]<=y1){const o={};C.forEach((c,i)=>o[c]=r[i+1]);out[r[0]]=o}})}
+  else{D.typ.forEach(r=>{if(r[1]===flower&&r[0]>=y0&&r[0]<=y1){const o={};C.forEach((c,i)=>o[c]=r[i+2]);out[r[0]]=o}})}
+  Object.values(out).forEach(o=>{o['Rest of world']=Math.max(0,o.World-C.slice(1).reduce((s,c)=>s+o[c],0))});
+  return out;
+}
+function minYear(){return S.flower==='all'?2010:2015}
+
+// ---- filters UI
+function chips(el,list,key,cb){el.innerHTML='';list.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(S[key]===v?' on':'');b.textContent=l;b.onclick=()=>{S[key]=v;cb()};el.appendChild(b)})}
+function years(){const y0=$('y0'),y1=$('y1'),m=minYear();if(S.y0<m)S.y0=m;
+  y0.innerHTML='';y1.innerHTML='';for(let y=m;y<=2025;y++){y0.add(new Option(y,y,0,y===S.y0));y1.add(new Option(y,y,0,y===S.y1))}}
+$('y0').onchange=e=>{S.y0=+e.target.value;if(S.y0>=S.y1)S.y1=Math.min(2025,S.y0+1);update()};
+$('y1').onchange=e=>{S.y1=+e.target.value;if(S.y1<=S.y0)S.y0=Math.max(minYear(),S.y1-1);update()};
+
+function update(){
+  chips($('fFlower'),FLOW,'flower',update);
+  chips($('fCountry'),COUNTRIES.map(c=>[c,c]),'country',update);
+  years();
+  const ser=series(S.flower,S.y0,S.y1), last=ser[S.y1], first=ser[S.y0];
+  const key=S.country==='Everywhere'?'World':S.country;
+  const fl=FLOW.find(f=>f[0]===S.flower)[1];
+  $('nowLbl').textContent=(S.flower==='all'?'All flowers':fl)+(S.country==='Everywhere'?'':' · '+S.country);
+  $('nowVal').textContent=fmt(last[key]);
+  const ch=first[key]?last[key]/first[key]:0;
+  $('nowTxt').textContent='US imports in '+S.y1+(first[key]?', '+(ch>=1?ch.toFixed(1)+'× ':Math.round((1-ch)*100)+'% less than ')+(ch>=1?'the '+S.y0+' level':S.y0):'')+(S.country!=='Everywhere'?' · '+Math.round(last[key]/last.World*100)+'% of all':'');
+  drawArea(ser);drawLedger(ser);drawCal();highlightStrip();
+}
+
+// ---- REEL I
+const B=D.bouquets;
+function shareFor(code){const r=D.typ.find(x=>x[0]===2025&&x[1]===code);const w=r[2];const arr=C.slice(1).map((c,i)=>[c,r[i+3]/w]).sort((a,b)=>b[1]-a[1]);return arr}
+function renderFrame(i,instant){
+  S.frame=i;const b=B[i];$('fno').textContent='Frame '+String(i+1).padStart(2,'0');
+  const box=$('fimg');const im=new Image();im.src=b.img;im.alt=b.name;box.appendChild(im);
+  const go=()=>{requestAnimationFrame(()=>im.classList.add('show'));[...box.children].forEach(c=>{if(c!==im){c.classList.remove('show');setTimeout(()=>c.remove(),1300)}})};
+  im.complete?go():im.onload=go;
+  let h='<h3>'+b.name+'</h3><p class="date">'+b.date+(b.date==='Spring'||b.date==='March'?' 2026':', 2026')+'</p><div class="k"><span class="sc">Where its kind starts · 2025 US imports</span>';
+  b.kinds.forEach(k=>{
+    if(k==='plant'){h+='<div class="origin"><h4>'+KINDNAME[k]+'</h4><p>Potted plants travel as a different trade, so this frame sits outside the numbers.</p></div>';return}
+    const s=shareFor(KIND2CODE[k]);const top=s.filter(x=>x[1]>0.01).slice(0,3);
+    h+='<div class="origin"><h4>'+KINDNAME[k]+'</h4><div class="bar">'+top.map(x=>'<i style="width:'+(x[1]*100)+'%;background:'+COL[x[0]]+'"></i>').join('')+'</div><p>'+top.map(x=>x[0]+' '+Math.round(x[1]*100)+'%').join(' · ')+'</p></div>';
+  });
+  h+='</div><div class="ctl"><button aria-label="Previous frame" id="prev">&#8592;</button><button aria-label="Next frame" id="next">&#8594;</button></div>';
+  $('card').innerHTML=h;$('prev').onclick=()=>renderFrame((S.frame+B.length-1)%B.length);$('next').onclick=()=>renderFrame((S.frame+1)%B.length);
+  [...$('row').children].forEach((el,j)=>el.classList.toggle('on',j===i));
+  const cur=$('row').children[i];if(cur&&!instant){const st=$('strip');st.scrollTo({left:cur.offsetLeft-st.clientWidth/2+34,behavior:'smooth'})}
+}
+B.forEach((b,i)=>{const bt=document.createElement('button');bt.innerHTML='<img src="'+b.thumb+'" alt="'+b.name+'" loading="lazy">';bt.onclick=()=>renderFrame(i);$('row').appendChild(bt)});
+function highlightStrip(){const code=S.flower;[...$('row').children].forEach((el,i)=>{const has=code==='all'||B[i].kinds.some(k=>KIND2CODE[k]===code);el.classList.toggle('dim',!has)})}
+(function log(){const months=['2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11'];const nm=['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+  $('log').innerHTML=months.map((m,i)=>'<div><span>'+B.filter(b=>b.ym===m).map(()=>'<i></i>').join('')+'</span>'+nm[i]+'</div>').join('')})();
+renderFrame(16,true);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')renderFrame((S.frame+1)%B.length);if(e.key==='ArrowLeft')renderFrame((S.frame+B.length-1)%B.length)});
+
+// ---- REEL II
+const ORDER=['Rest of world','Thailand','Guatemala','Costa Rica','Mexico','Canada','Netherlands','Ecuador','Colombia'];
+const tip=$('tip');function showTip(e,t){tip.innerHTML=t;tip.style.opacity=1;tip.style.left=Math.min(innerWidth-230,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'}function hideTip(){tip.style.opacity=0}
+function drawArea(ser){
+  const svg=$('area'),W=470,H=300,L=40,R=12,T=14,Bm=26,ys=Object.keys(ser).map(Number);
+  const max=Math.max(...ys.map(y=>ser[y].World))*1.05;
+  const x=y=>L+(ys.length<2?0:(y-ys[0])/(ys[ys.length-1]-ys[0]))*(W-L-R),yv=v=>H-Bm-(v/max)*(H-T-Bm);
+  let h='';const step=max>2e6?500000:max>1e6?250000:max>4e5?100000:max>1e5?25000:max>4e4?10000:5000;
+  for(let v=0;v<=max;v+=step)h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yv(v)+'" y2="'+yv(v)+'" stroke="#2e241d"/><text x="'+(L-6)+'" y="'+(yv(v)+4)+'" text-anchor="end">'+fmt(v).replace('.00','').replace('.0','')+'</text>';
+  const base=ys.map(()=>0);const sel=S.country;
+  ORDER.forEach(c=>{const top=ys.map((y,i)=>base[i]+ser[y][c]);
+    const d='M'+ys.map((y,i)=>x(y)+','+yv(top[i])).join('L')+'L'+ys.slice().reverse().map((y,j)=>{const i=ys.length-1-j;return x(y)+','+yv(base[i])}).join('L')+'Z';
+    const op=sel==='Everywhere'||sel===c?1:.18;
+    h+='<path d="'+d+'" fill="'+COL[c]+'" opacity="'+op+'" data-c="'+c+'" style="transition:opacity .6s"/>';
+    ys.forEach((y,i)=>base[i]=top[i]);
+  });
+  ys.forEach(y=>{if(ys.length<=8||y%5===0||y===ys[0]||y===ys[ys.length-1])h+='<text x="'+x(y)+'" y="'+(H-8)+'" text-anchor="middle">'+y+'</text>'});
+  if(ys.includes(2020)&&ys.includes(2021)){h+='<text class="ann" x="'+x(2020)+'" y="'+(yv(ser[2020].World)-10)+'" text-anchor="middle">2020</text>'}
+  svg.innerHTML=h;
+  svg.querySelectorAll('path[data-c]').forEach(p=>{p.onmousemove=e=>{const c=p.dataset.c,last=ser[ys[ys.length-1]];showTip(e,'<b>'+c+'</b><br>'+fmt(last[c])+' in '+ys[ys.length-1]+' · '+Math.round(last[c]/last.World*100)+'%')};p.onmouseleave=hideTip;p.onclick=()=>{S.country=S.country===p.dataset.c||p.dataset.c==='Rest of world'?'Everywhere':p.dataset.c;update()}});
+  const last=ser[S.y1],first=ser[S.y0],fl=S.flower==='all'?'flowers':FLOW.find(f=>f[0]===S.flower)[1].toLowerCase();
+  const lead=ORDER.slice().reverse().filter(c=>c!=='Rest of world').sort((a,b)=>last[b]-last[a])[0];
+  $('growCopy').innerHTML='In '+S.y1+', America imported <b>'+fmt(last.World)+'</b> of '+(fl==='everything else'?'other cut flowers':fl)+'. <b>'+lead+'</b> grew the largest share, '+Math.round(last[lead]/last.World*100)+'%. '+(S.flower==='all'?'Imports dipped in 2020 and then jumped by 41% in a single year. Tap a country to follow it.':'Tap a country to follow it.');
+}
+function drawLedger(ser){
+  const last=ser[S.y1],first=ser[S.y0];const rows=ORDER.slice().reverse().filter(c=>c!=='Rest of world').sort((a,b)=>last[b]-last[a]);rows.push('Rest of world');
+  let h='<div class="hd sc"><span>Grown in</span><span style="text-align:right">'+S.y1+'</span><span style="text-align:right">Share</span><span style="text-align:right">vs '+S.y0+'</span></div>';
+  rows.forEach(c=>{const ch=first[c]?(last[c]/first[c]-1):null;
+    h+='<div class="r'+(S.country===c?' on':'')+'" data-c="'+c+'"><span><i class="sw" style="background:'+COL[c]+'"></i>'+c+'</span><span>'+fmt(last[c])+'</span><span>'+(last.World?Math.round(last[c]/last.World*100):0)+'%</span><span class="'+(ch==null?'':ch>=0?'up':'dn')+'">'+(ch==null||!isFinite(ch)?'–':(ch>=0?'+':'')+Math.round(ch*100)+'%')+'</span></div>'});
+  $('ledger').innerHTML=h;
+  $('ledger').querySelectorAll('.r').forEach(r=>r.onclick=()=>{const c=r.dataset.c;if(c==='Rest of world')return;S.country=S.country===c?'Everywhere':c;update()});
+}
+
+// ---- REEL III
+function drawCal(){
+  const svg=$('calChart'),W=780,H=260,L=46,T=18,Bm=34;
+  const useRose=S.flower==='11';const cidx=S.country==='Colombia'?1:S.country==='Ecuador'?2:0;
+  const okCountry=['Everywhere','Colombia','Ecuador'].includes(S.country);
+  const vals=D.mon.map(r=>(useRose?r[4+(okCountry?cidx:0)]:r[1+(okCountry?cidx:0)]));
+  const max=Math.max(...vals)*1.1,bw=(W-L-10)/24;
+  const yv=v=>H-Bm-(v/max)*(H-T-Bm);let h='';
+  for(let v=0;v<max;v+=max>2e5?100000:50000)h+='<line x1="'+L+'" x2="'+(W-6)+'" y1="'+yv(v)+'" y2="'+yv(v)+'" stroke="#e0d5c1"/><text x="'+(L-6)+'" y="'+(yv(v)+4)+'" text-anchor="end">'+fmt(v).replace('.0','')+'</text>';
+  const names='JFMAMJJASOND';
+  D.mon.forEach((r,i)=>{const m=r[0]%100,peak=(m===1||m===4);const x=L+i*bw+3;
+    h+='<rect x="'+x+'" y="'+yv(vals[i])+'" width="'+(bw-6)+'" height="'+(H-Bm-yv(vals[i]))+'" fill="'+(peak?'#74202c':'#c9bca6')+'" data-i="'+i+'"><animate attributeName="height" from="0" to="'+(H-Bm-yv(vals[i]))+'" dur="1.2s" fill="freeze"/><animate attributeName="y" from="'+(H-Bm)+'" to="'+yv(vals[i])+'" dur="1.2s" fill="freeze"/></rect>';
+    h+='<text x="'+(x+(bw-6)/2)+'" y="'+(H-Bm+15)+'" text-anchor="middle">'+names[m-1]+'</text>';
+    if(m===1)h+='<text x="'+(x)+'" y="'+(H-4)+'" style="font-size:11px;letter-spacing:.2em">'+Math.floor(r[0]/100)+'</text>';
+    if(peak&&r[0]>=202501)h+='<text class="ann" x="'+(x+(bw-6)/2)+'" y="'+(yv(vals[i])-8)+'" text-anchor="middle">'+(m===1?"Valentine's":"Mother's Day")+'</text>';
+  });
+  svg.innerHTML=h;
+  svg.querySelectorAll('rect').forEach(r=>{r.onmousemove=e=>{const i=+r.dataset.i,p=D.mon[i][0];showTip(e,new Date(Math.floor(p/100),p%100-1).toLocaleString('en-US',{month:'long',year:'numeric'})+'<br><b>'+fmt(vals[i])+'</b>')};r.onmouseleave=hideTip});
+  const who=okCountry&&S.country!=='Everywhere'?' from '+S.country:'',what=useRose?'roses':'cut flowers';
+  const jan=vals[12],jul=vals[18];
+  $('calCopy').innerHTML='Flowers fly ahead of the holidays. Valentine\'s Day flowers land in <b>January</b>, Mother\'s Day flowers in <b>April</b>. In January 2025 America imported <b>'+fmt(jan)+'</b> of '+what+who+', about '+(jan/jul).toFixed(1)+' times July.'+(!okCountry||(S.flower!=='all'&&!useRose)?' <i>Monthly figures cover all flowers and roses, from everywhere, Colombia and Ecuador.</i>':'');
+  $('calLegend').innerHTML='<span><i style="background:#74202c"></i>Holiday months</span><span><i style="background:#c9bca6"></i>Other months</span><span>US imports of '+what+who+', by month</span>';
+}
+
+// ---- reels nav + reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('.reveal,.scene').forEach(el=>io.observe(el));
+document.querySelectorAll('.scene path,.scene circle,.scene ellipse').forEach((p,i)=>{const L=Math.ceil(p.getTotalLength?p.getTotalLength():400)+2;p.style.setProperty('--len',L);p.style.animationDelay=(i*0.035)+'s'});
+const links=[...document.querySelectorAll('#reels a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const nav=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>s&&nav.observe(s));
+
+// ---- prologue numbers
+(function(){const a=D.ann;const t=a[a.length-1][1],t0=a[0][1];$('pTotal').textContent=fmt(t).replace('B',' billion');$('pGrowth').textContent=(t/t0).toFixed(1)+' times'})();
+
+// ---- grain
+(function(){const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),img=x.createImageData(160,160);
+  for(let i=0;i<img.data.length;i+=4){const v=Math.random()*255|0;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255}x.putImageData(img,0,0);
+  $('grain').style.backgroundImage='url('+c.toDataURL()+')'})();
+
+update();
+})();
+</script>
+</body>
+</html>
