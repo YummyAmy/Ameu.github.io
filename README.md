@@ -1,6 +1,6 @@
-# Dashboards by Amy U
+# Tableau dashboards 
 
-Interactive data dashboards, each hosted here and shown on Tableau Public.
+Interactive data dashboards, hosted here and published on Tableau Public 
 
 | Dashboard | Live page | Data |
 |---|---|---|
