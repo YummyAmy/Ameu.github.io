@@ -55,30 +55,20 @@ h1 path{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.3s .4s ease 
 .likes .lbl{font-size:34px;color:var(--soft);display:inline-block;transform:rotate(-2deg);margin-bottom:10px}
 .strip{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
 .st{text-align:center}
-.st .card{display:block;background:#fff;border-radius:22px;padding:10px;box-shadow:0 0 0 5px #fff,0 10px 22px -10px rgba(29,35,51,.35);transition:transform .3s}
-.st:nth-child(odd) .card{transform:rotate(-4deg)}.st:nth-child(even) .card{transform:rotate(3.5deg)}
-.st:hover .card{transform:rotate(0) scale(1.06)}
-.st svg{display:block;width:100%;height:auto;border-radius:14px}
-.st span{display:block;margin-top:12px;font-size:19px;font-weight:400}
-/* bouquet bloom */
-.bq .fl{transform-box:fill-box;transform-origin:center;transform:scale(.15);transition:transform 1s cubic-bezier(.3,1.6,.5,1)}
+.st span{display:block;margin-top:10px;font-size:19px;font-weight:400}
+.st svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .3s}
+.st:nth-child(odd) svg{transform:rotate(-3deg)}.st:nth-child(even) svg{transform:rotate(3deg)}
+.st:hover svg{transform:rotate(0) scale(1.06)}
+.bq .fl{transform-box:fill-box;transform-origin:center;transform:scale(.1);transition:transform 1.1s cubic-bezier(.3,1.5,.5,1)}
 .bq.on .fl{transform:scale(1)}
-.bq.on .fl:nth-of-type(2){transition-delay:.15s}.bq.on .fl:nth-of-type(3){transition-delay:.3s}.bq.on .fl:nth-of-type(4){transition-delay:.45s}.bq.on .fl:nth-of-type(5){transition-delay:.6s}
-.bq .stems{transform-box:view-box;transform-origin:60px 108px;animation:bsway 5s ease-in-out infinite}
+.bq.on .fl:nth-of-type(2){transition-delay:.2s}.bq.on .fl:nth-of-type(3){transition-delay:.4s}.bq.on .fl:nth-of-type(4){transition-delay:.6s}.bq.on .fl:nth-of-type(5){transition-delay:.8s}
+.bq .stems{transform-box:view-box;transform-origin:60px 100px;animation:bsway 5s ease-in-out infinite}
 @keyframes bsway{50%{transform:rotate(3deg)}}
-/* runner */
-.run *{transform-box:view-box}
-.run .body{animation:bob .5s ease-in-out infinite}
-.run .legA{transform-origin:57px 64px;animation:swing .5s ease-in-out infinite alternate}
-.run .legB{transform-origin:57px 64px;animation:swing .5s ease-in-out infinite alternate-reverse}
-.run .armA{transform-origin:63px 39px;animation:swing .5s ease-in-out infinite alternate-reverse}
-.run .armB{transform-origin:63px 39px;animation:swing .5s ease-in-out infinite alternate}
-.run .pony{transform-origin:56px 22px;animation:pony .25s ease-in-out infinite alternate}
-.run .ground{animation:road .5s linear infinite}
-@keyframes swing{from{transform:rotate(-32deg)}to{transform:rotate(30deg)}}
-@keyframes bob{50%{transform:translateY(-3px)}}
-@keyframes pony{to{transform:rotate(14deg)}}
-@keyframes road{to{transform:translateX(-16px)}}
+.run .f{opacity:0;animation:flip .64s steps(1) infinite}
+.run .f1{animation-delay:-.48s}.run .f2{animation-delay:-.32s}.run .f3{animation-delay:-.16s}
+@keyframes flip{0%{opacity:1}25%{opacity:0}}
+.run .road{animation:road .64s linear infinite}
+@keyframes road{to{transform:translateX(-30px)}}
 /* dashboards */
 h2{font-weight:700;font-size:54px;line-height:1;display:inline-block;position:relative}
 .sec{padding:70px 0 30px}
@@ -166,48 +156,19 @@ footer{text-align:center;color:var(--soft);font-size:16px;padding:10px 0 46px}
         <g class="cloud"><path d="M118 92c-14 0-22-16-10-26 0-16 22-22 30-10 10-14 34-8 34 8 16 0 18 26 2 28z" fill="#ece6dc" stroke="#6d645b" stroke-width="2.6"/><text x="124" y="85" font-family="Kalam" font-size="17" fill="#6d645b" stroke="none">CO₂</text></g>
         <path d="M76 186c30-26 58-40 104-58" stroke="#2c4fa8" stroke-width="2" stroke-dasharray="2 9"/>
       </g>
-      <text x="196" y="372" font-family="Reenie Beanie" font-size="30" fill="#6d645b" text-anchor="middle">fig. 1, numbers that bloom</text>
+      <text x="196" y="372" font-family="Reenie Beanie" font-size="30" fill="#6d645b" text-anchor="middle">figure 1</text>
     </svg>
   </section>
 
   <section class="likes" aria-label="things i care about">
     <span class="lbl note">things i care about</span>
     <div class="strip">
-      <div class="st"><div class="card"><svg class="bq" viewBox="0 0 120 120"><rect width="120" height="120" fill="#fde3ea"/>
-        <g class="stems" stroke="#4f8a38" stroke-width="3" stroke-linecap="round" fill="none"><path d="M60 100L42 40M60 100L60 30M60 100L80 38M60 100L30 58M60 100L92 60"/>
-        <path d="M50 74c-8-2-12-8-12-12 6 0 10 4 12 12zM70 74c8-2 12-8 12-12-6 0-10 4-12 12z" fill="#9cc98a"/>
-        <g class="fl"><g fill="#f5a9c3" stroke="#d4567d" stroke-width="1.6"><circle cx="42" cy="32" r="7"/><circle cx="35" cy="40" r="7"/><circle cx="49" cy="40" r="7"/><circle cx="38" cy="48" r="7"/><circle cx="46" cy="48" r="7"/></g><circle cx="42" cy="42" r="4.5" fill="#ffd166" stroke="none"/></g>
-        <g class="fl"><g fill="#fff" stroke="#c7b5f0" stroke-width="1.6"><ellipse cx="60" cy="20" rx="5" ry="9"/><ellipse cx="60" cy="20" rx="5" ry="9" transform="rotate(60 60 28)"/><ellipse cx="60" cy="20" rx="5" ry="9" transform="rotate(120 60 28)"/><ellipse cx="60" cy="20" rx="5" ry="9" transform="rotate(180 60 28)"/><ellipse cx="60" cy="20" rx="5" ry="9" transform="rotate(240 60 28)"/><ellipse cx="60" cy="20" rx="5" ry="9" transform="rotate(300 60 28)"/></g><circle cx="60" cy="28" r="4.5" fill="#ffd166" stroke="none"/></g>
-        <g class="fl"><circle cx="80" cy="34" r="11" fill="#e8465e" stroke="#b02a3f" stroke-width="1.6"/><path d="M74 32c4-5 10-5 12 0M76 37c3 3 7 3 9 0" stroke="#b02a3f" stroke-width="1.6"/></g>
-        <g class="fl"><circle cx="28" cy="56" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="1.6"/><circle cx="28" cy="56" r="3" fill="#c99a2e" stroke="none"/></g>
-        <g class="fl"><circle cx="93" cy="57" r="8" fill="#c7b5f0" stroke="#8a72c9" stroke-width="1.6"/><circle cx="93" cy="57" r="3" fill="#fff" stroke="none"/></g></g>
-        <path d="M38 70L60 112L82 70z" fill="#f2c9a0" stroke="#c98d5c" stroke-width="2.4" stroke-linejoin="round"/><path d="M49 84l22 0" stroke="#d4567d" stroke-width="4" stroke-linecap="round"/></svg></div><span>flowers</span></div>
-      <div class="st"><div class="card"><svg class="run" viewBox="0 0 120 120"><rect width="120" height="120" fill="#dcefff"/>
-        <g class="ground" stroke="#9fb8d6" stroke-width="3" stroke-linecap="round"><path d="M0 108h8M16 108h8M32 108h8M48 108h8M64 108h8M80 108h8M96 108h8M112 108h8M128 108h8"/></g>
-        <g class="body">
-          <g class="legB" stroke="#1d2333" stroke-width="6" stroke-linecap="round" fill="none"><path d="M57 64l-4 18 8 14"/><path d="M61 96l7 1" stroke="#ff8fae"/></g>
-          <g class="armB" stroke="#a06a45" stroke-width="5" stroke-linecap="round" fill="none"><path d="M63 39l-8 10 6 8"/></g>
-          <path d="M64 34L57 64" stroke="#7fb7ea" stroke-width="12" stroke-linecap="round"/>
-          <g class="legA" stroke="#1d2333" stroke-width="6" stroke-linecap="round" fill="none"><path d="M57 64l-4 18 8 14"/><path d="M61 96l7 1" stroke="#ff8fae"/></g>
-          <g class="armA" stroke="#a06a45" stroke-width="5" stroke-linecap="round" fill="none"><path d="M63 39l-8 10 6 8"/></g>
-          <g class="pony"><path d="M57 21c-8 0-14 4-17 10 6-1 11-4 13-6" fill="#2a1d17"/></g>
-          <circle cx="66" cy="22" r="9" fill="#a06a45"/><path d="M57 20a9 9 0 0 1 17-3c-5 1-11 2-17 3z" fill="#2a1d17"/>
-        </g></svg></div><span>running</span></div>
-      <div class="st"><div class="card"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#fff1d0"/>
-        <rect x="20" y="40" width="80" height="54" rx="10" fill="#1d2333"/><rect x="42" y="30" width="26" height="14" rx="4" fill="#1d2333"/><circle cx="60" cy="67" r="19" fill="#9fcdf2" stroke="#fff" stroke-width="5"/><circle cx="60" cy="67" r="8" fill="#1d2333"/><circle cx="56" cy="63" r="3" fill="#fff"/><circle cx="88" cy="50" r="4" fill="#f5a9c3"/></svg></div><span>lifestyle</span></div>
-      <div class="st"><div class="card"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#ece6fb"/>
-        <rect x="80" y="26" width="16" height="76" rx="2" fill="#f5a9c3" stroke="#1d2333" stroke-width="2.2" transform="rotate(8 88 64)"/><path d="M80 40h16M80 88h16" stroke="#1d2333" stroke-width="2" transform="rotate(8 88 64)"/>
-        <rect x="18" y="82" width="62" height="18" rx="2" fill="#7fb7ea" stroke="#1d2333" stroke-width="2.2"/><path d="M26 82v18M72 82v18" stroke="#1d2333" stroke-width="2"/><path d="M34 91h28" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-        <rect x="24" y="64" width="54" height="18" rx="2" fill="#7fae63" stroke="#1d2333" stroke-width="2.2"/><path d="M32 64v18M70 64v18" stroke="#1d2333" stroke-width="2"/><path d="M38 73h22" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-        <rect x="20" y="46" width="58" height="18" rx="2" fill="#ffd166" stroke="#1d2333" stroke-width="2.2"/><path d="M28 46v18M70 46v18" stroke="#1d2333" stroke-width="2"/><path d="M36 55h24" stroke="#1d2333" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>
-        <path d="M24 44c8-8 18-10 26-6 8-4 18-2 26 6l-26 2z" fill="#fff" stroke="#1d2333" stroke-width="2.2" stroke-linejoin="round"/><path d="M50 38v8" stroke="#1d2333" stroke-width="2"/></svg></div><span>books</span></div>
-      <div class="st"><div class="card"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#e3f1da"/>
-        <path d="M26 52h68l-6 32c-2 12-12 18-24 18h-8c-12 0-22-6-24-18z" fill="#fff" stroke="#1d2333" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="60" cy="52" rx="34" ry="8" fill="#7fae63" stroke="#1d2333" stroke-width="2.4"/><path d="M48 50c6-3 16-3 22 0" stroke="#bfe0a8" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-        <path d="M46 36c-4-6 4-10 0-16M62 34c-4-6 4-10 0-16" stroke="#7fae63" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><span>matcha</span></div>
-      <div class="st"><div class="card"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#fff6c9"/>
-        <ellipse cx="46" cy="40" rx="17" ry="13" fill="#e8f3ff" stroke="#1d2333" stroke-width="2.2"/><ellipse cx="72" cy="38" rx="17" ry="13" fill="#e8f3ff" stroke="#1d2333" stroke-width="2.2"/>
-        <ellipse cx="60" cy="70" rx="34" ry="24" fill="#ffd166" stroke="#1d2333" stroke-width="2.4"/><path d="M48 49c-5 13-5 29 0 43M66 47c-5 15-5 31 0 46" stroke="#1d2333" stroke-width="7" fill="none"/><circle cx="84" cy="64" r="3.5" fill="#1d2333"/><path d="M26 72l-9 3" stroke="#1d2333" stroke-width="3" stroke-linecap="round"/>
-        <path d="M86 22l3 6 6 1-5 4 1 6-5-3-5 3 1-6-4-4 6-1z" fill="#ffd166" stroke="#c99a2e" stroke-width="1.6"/></svg></div><span>beyoncé</span></div>
+      <div class="st"><svg class="bq" viewBox="0 0 120 120"><g filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="stems"><path d="M60 96L42 38M60 96L60 26M60 96L80 34M60 96L28 54M60 96L92 56" stroke="#3c7d4f" stroke-width="2.4"/><path d="M50 70c-9-1-13-7-13-11 6 0 11 4 13 11zM71 68c8-2 12-8 12-12-6 0-10 5-12 12z" fill="#d4ead7" stroke="#3c7d4f" stroke-width="2"/><g class="fl"><g fill="#fff" stroke="#2c4fa8" stroke-width="2"><ellipse cx="42" cy="26" rx="4.2" ry="7" transform="rotate(0 42 34)"/><ellipse cx="42" cy="26" rx="4.2" ry="7" transform="rotate(60 42 34)"/><ellipse cx="42" cy="26" rx="4.2" ry="7" transform="rotate(120 42 34)"/><ellipse cx="42" cy="26" rx="4.2" ry="7" transform="rotate(180 42 34)"/><ellipse cx="42" cy="26" rx="4.2" ry="7" transform="rotate(240 42 34)"/><ellipse cx="42" cy="26" rx="4.2" ry="7" transform="rotate(300 42 34)"/></g><circle cx="42" cy="34" r="3.6" fill="#f7dc6f" stroke="#b8862a" stroke-width="1.4"/></g><g class="fl"><g fill="#fff" stroke="#c46a9a" stroke-width="2"><ellipse cx="60" cy="16" rx="4.2" ry="7" transform="rotate(0 60 24)"/><ellipse cx="60" cy="16" rx="4.2" ry="7" transform="rotate(60 60 24)"/><ellipse cx="60" cy="16" rx="4.2" ry="7" transform="rotate(120 60 24)"/><ellipse cx="60" cy="16" rx="4.2" ry="7" transform="rotate(180 60 24)"/><ellipse cx="60" cy="16" rx="4.2" ry="7" transform="rotate(240 60 24)"/><ellipse cx="60" cy="16" rx="4.2" ry="7" transform="rotate(300 60 24)"/></g><circle cx="60" cy="24" r="3.6" fill="#f7dc6f" stroke="#b8862a" stroke-width="1.4"/></g><g class="fl"><circle cx="80" cy="32" r="9" fill="#f9c9c0" stroke="#d2412f" stroke-width="2.4"/><path d="M75 31c2 -5 9 -5 10 0c-1 4 -7 5 -8 1" stroke="#d2412f" stroke-width="2"/></g><g class="fl"><g fill="#fff" stroke="#b8862a" stroke-width="2"><ellipse cx="28" cy="44" rx="4.2" ry="7" transform="rotate(0 28 52)"/><ellipse cx="28" cy="44" rx="4.2" ry="7" transform="rotate(60 28 52)"/><ellipse cx="28" cy="44" rx="4.2" ry="7" transform="rotate(120 28 52)"/><ellipse cx="28" cy="44" rx="4.2" ry="7" transform="rotate(180 28 52)"/><ellipse cx="28" cy="44" rx="4.2" ry="7" transform="rotate(240 28 52)"/><ellipse cx="28" cy="44" rx="4.2" ry="7" transform="rotate(300 28 52)"/></g><circle cx="28" cy="52" r="3.6" fill="#f7dc6f" stroke="#b8862a" stroke-width="1.4"/></g><g class="fl"><circle cx="92" cy="54" r="9" fill="#f9c9c0" stroke="#d2412f" stroke-width="2.4"/><path d="M87 53c2 -5 9 -5 10 0c-1 4 -7 5 -8 1" stroke="#d2412f" stroke-width="2"/></g></g><path d="M36 66L60 112L84 66c-8 4-16 5-24 5s-16-1-24-5z" fill="#f9d9a8" stroke="#d2412f" stroke-width="2.6"/><path d="M48 80c8 3 16 3 24 0" stroke="#d2412f" stroke-width="2"/></g></svg><span>flowers</span></div>
+      <div class="st"><svg class="run" viewBox="0 0 120 120"><g filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="f f0"><path d="M56 62L48 78L37 86" stroke="#8a8178" stroke-width="3.2"/><circle cx="40" cy="86" r="3.2" fill="#d2412f" stroke="none"/><path d="M62 37L53 46L49 57" stroke="#8a8178" stroke-width="3"/><path d="M64 33L56 62" stroke="#2c4fa8" stroke-width="9"/><path d="M56 62L66 79L75 94" stroke="#2a2521" stroke-width="3.4"/><circle cx="78" cy="94" r="3.2" fill="#d2412f" stroke="none"/><path d="M62 37L71 46L77 38" stroke="#2a2521" stroke-width="3"/><circle cx="66" cy="23" r="8" fill="#fff" stroke="#2a2521" stroke-width="2.6"/><path d="M59 19c-6 -2 -12 2 -15 4" stroke="#2a2521" stroke-width="3"/></g><g class="f f1"><path d="M56 59L64 73L52 80" stroke="#8a8178" stroke-width="3.2"/><circle cx="55" cy="80" r="3.2" fill="#d2412f" stroke="none"/><path d="M62 34L56 45L57 54" stroke="#8a8178" stroke-width="3"/><path d="M64 30L56 59" stroke="#2c4fa8" stroke-width="9"/><path d="M56 59L59 78L57 95" stroke="#2a2521" stroke-width="3.4"/><circle cx="60" cy="95" r="3.2" fill="#d2412f" stroke="none"/><path d="M62 34L67 44L71 38" stroke="#2a2521" stroke-width="3"/><circle cx="66" cy="20" r="8" fill="#fff" stroke="#2a2521" stroke-width="2.6"/><path d="M59 16c-6 -2 -12 2 -15 8" stroke="#2a2521" stroke-width="3"/></g><g class="f f2"><path d="M56 62L66 79L75 94" stroke="#8a8178" stroke-width="3.2"/><circle cx="78" cy="94" r="3.2" fill="#d2412f" stroke="none"/><path d="M62 37L71 46L77 38" stroke="#8a8178" stroke-width="3"/><path d="M64 33L56 62" stroke="#2c4fa8" stroke-width="9"/><path d="M56 62L48 78L37 86" stroke="#2a2521" stroke-width="3.4"/><circle cx="40" cy="86" r="3.2" fill="#d2412f" stroke="none"/><path d="M62 37L53 46L49 57" stroke="#2a2521" stroke-width="3"/><circle cx="66" cy="23" r="8" fill="#fff" stroke="#2a2521" stroke-width="2.6"/><path d="M59 19c-6 -2 -12 2 -15 4" stroke="#2a2521" stroke-width="3"/></g><g class="f f3"><path d="M56 59L59 78L57 95" stroke="#8a8178" stroke-width="3.2"/><circle cx="60" cy="95" r="3.2" fill="#d2412f" stroke="none"/><path d="M62 34L67 44L71 38" stroke="#8a8178" stroke-width="3"/><path d="M64 30L56 59" stroke="#2c4fa8" stroke-width="9"/><path d="M56 59L64 73L52 80" stroke="#2a2521" stroke-width="3.4"/><circle cx="55" cy="80" r="3.2" fill="#d2412f" stroke="none"/><path d="M62 34L56 45L57 54" stroke="#2a2521" stroke-width="3"/><circle cx="66" cy="20" r="8" fill="#fff" stroke="#2a2521" stroke-width="2.6"/><path d="M59 16c-6 -2 -12 2 -15 8" stroke="#2a2521" stroke-width="3"/></g><path class="road" d="M6 104h20M36 104h20M66 104h20M96 104h20M126 104h20" stroke="#8a8178" stroke-width="2.2"/></g></svg><span>running</span></div>
+      <div class="st"><svg viewBox="0 0 120 120"><g filter="url(#wob)" stroke="#2a2521" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M18 44h20l6-10h28l6 10h24v50H18z" fill="#fff"/><circle cx="60" cy="68" r="17" fill="#cfe3f5" stroke="#2c4fa8"/><circle cx="60" cy="68" r="7" fill="#2a2521"/><circle cx="55" cy="63" r="2.4" fill="#fff" stroke="none"/><rect x="84" y="50" width="10" height="6" fill="#d2412f" stroke="#d2412f" stroke-width="1.4"/><path d="M26 54h10"/></g></svg><span>lifestyle</span></div>
+      <div class="st"><svg viewBox="0 0 120 120"><g filter="url(#wob)" stroke="#2a2521" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="84" width="70" height="18" fill="#cfe3f5"/><path d="M24 84v18M78 84v18" /><text x="32" y="97" font-family="Reenie Beanie" font-size="13" fill="#2c4fa8" stroke="none">a novel</text><rect x="22" y="66" width="62" height="18" fill="#d4ead7"/><path d="M30 66v18M76 66v18"/><text x="36" y="79" font-family="Reenie Beanie" font-size="13" fill="#3c7d4f" stroke="none">chapter 1</text><rect x="18" y="48" width="64" height="18" fill="#f9d9a8"/><path d="M26 48v18M74 48v18"/><text x="33" y="61" font-family="Reenie Beanie" font-size="13" fill="#d2412f" stroke="none">the end</text><path d="M20 44c10-8 22-9 32-4 10-5 22-4 32 4l-32 3z" fill="#fff"/><path d="M52 40v7M28 40c6-3 13-3 19-1M58 38c7-2 14-1 20 2" stroke-width="1.6"/><rect x="92" y="34" width="14" height="68" fill="#f6c3cf" transform="rotate(7 99 68)"/><path d="M92 46h14M92 90h14" transform="rotate(7 99 68)"/></g></svg><span>books</span></div>
+      <div class="st"><svg viewBox="0 0 120 120"><g filter="url(#wob)" stroke="#2a2521" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M18 56h68c0 24-14 40-34 40S18 80 18 56z" fill="#fff"/><path d="M38 96h28" /><ellipse cx="52" cy="56" rx="34" ry="7" fill="#b9d9a2" stroke="#3c7d4f"/><path d="M42 54c6-3 14-3 20 0" stroke="#fff" stroke-width="2"/><path d="M40 40c-4-6 4-9 0-15M56 38c-4-6 4-9 0-15" stroke="#3c7d4f" stroke-width="2"/><path d="M96 100V66" /><path d="M90 66c0-12 2-20 6-24 4 4 6 12 6 24z" fill="#f9d9a8"/><path d="M93 66l1-18M99 66l-1-18M96 66V44"/></g></svg><span>matcha</span></div>
+      <div class="st"><svg viewBox="0 0 120 120"><g filter="url(#wob)" stroke="#2a2521" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M48 44c-10-16 4-26 14-12M66 42c4-18 22-14 14 2" fill="#eef4fb"/><ellipse cx="60" cy="70" rx="32" ry="22" fill="#f7dc6f"/><path d="M46 50c-5 12-5 28 0 40M64 48c-5 14-5 30 0 44" stroke-width="6"/><circle cx="82" cy="65" r="2.8" fill="#2a2521"/><path d="M28 72l-9 3"/><path d="M88 40l2 5 5 1-4 3 1 5-4-3-5 3 1-5-4-3 5-1z" fill="#f7dc6f" stroke="#b8862a" stroke-width="1.6"/><path d="M38 100c6 2 10 2 14 0" stroke="#8a8178" stroke-width="1.6" stroke-dasharray="2 5"/></g></svg><span>beyoncé</span></div>
     </div>
   </section>
 
